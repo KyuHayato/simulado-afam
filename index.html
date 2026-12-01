@@ -1,0 +1,3330 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Simulado Preparatório SAEP — Técnico em Desenvolvimento de Sistemas
+    </title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js via CDN para gráficos do relatório -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- FontAwesome via CDN para ícones -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Fonts: Inter e JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              navy: {
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Estilos auxiliares para rolagem suave, blocos de código e impressão */
+      html {
+        scroll-behavior: smooth;
+      }
+      .code-block {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        overflow-x: auto;
+      }
+      .pulse-warning {
+        animation: pulseWarn 1.5s infinite;
+      }
+      @keyframes pulseWarn {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.65;
+        }
+      }
+
+      /* Regras de impressão para gerar PDF limpo do relatório */
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .print-break-inside {
+          break-inside: avoid;
+        }
+        .print-show-all {
+          display: block !important;
+        }
+        .shadow-sm,
+        .shadow-md,
+        .shadow-lg {
+          box-shadow: none !important;
+        }
+        canvas {
+          max-width: 100% !important;
+          height: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col"
+  >
+    <!-- ===================================================================== -->
+    <!-- TELA 1: BOAS-VINDAS / INÍCIO                                          -->
+    <!-- ===================================================================== -->
+    <section
+      id="screen-start"
+      class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8"
+    >
+      <div
+        class="w-full max-w-4xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden"
+      >
+        <!-- Cabeçalho visual -->
+        <div
+          class="bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-900 text-white p-6 sm:p-10"
+        >
+          <div class="flex items-center gap-3 mb-4">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold uppercase tracking-wider"
+            >
+              <i class="fa-solid fa-graduation-cap"></i> Matriz SAEP • Revisão
+              Ativa
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold"
+            >
+              40 Questões Inéditas
+            </span>
+          </div>
+          <h1
+            class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight"
+          >
+            Simulado Preparatório — Técnico em Desenvolvimento de Sistemas
+          </h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">
+            Pratique com questões inéditas elaboradas nas mesmas linhas de
+            raciocínio da avaliação SAEP, com feedback imediato, justificativas
+            pedagógicas em todas as alternativas e diagnóstico completo do seu
+            desempenho.
+          </p>
+        </div>
+
+        <!-- Corpo da tela inicial -->
+        <div class="p-6 sm:p-10 space-y-8">
+          <!-- Cards de Regras -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div
+                class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center mb-3"
+              >
+                <i class="fa-solid fa-list-check text-lg"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">
+                40 Questões Inéditas
+              </h3>
+              <p class="text-xs text-slate-600 mt-1">
+                10 questões para cada uma das 4 Unidades Curriculares da matriz.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div
+                class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-3"
+              >
+                <i class="fa-solid fa-clock text-lg"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Tempo Máximo: 2h</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Cronômetro regressivo de 02:00:00 com alerta nos 15 minutos
+                finais.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div
+                class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3"
+              >
+                <i class="fa-solid fa-book-open-reader text-lg"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">
+                Estudo com Justificativas
+              </h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Ao confirmar cada resposta, veja a explicação da correta e das 3
+                incorretas.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div
+                class="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center mb-3"
+              >
+                <i class="fa-solid fa-chart-column text-lg"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">
+                Relatório Analítico
+              </h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Gráfico e percentuais por UC, Assunto e Capacidade Técnica.
+              </p>
+            </div>
+          </div>
+
+          <!-- Unidades Curriculares abordadas -->
+          <div
+            class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 sm:p-5"
+          >
+            <h2
+              class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-3"
+            >
+              Unidades Curriculares Avaliadas (10 questões cada)
+            </h2>
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-code text-indigo-600 w-5"></i> Lógica de
+                Programação II
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project text-indigo-600 w-5"></i>
+                Modelagem de Sistemas
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-database text-indigo-600 w-5"></i> Banco
+                de Dados
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-laptop-code text-indigo-600 w-5"></i>
+                Desenvolvimento de Sistemas I
+              </div>
+            </div>
+          </div>
+
+          <!-- Campo nome do estudante e botões -->
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-end gap-4 pt-2 border-t border-slate-200"
+          >
+            <div class="flex-1">
+              <label
+                for="student-name"
+                class="block text-sm font-semibold text-slate-700 mb-1.5"
+              >
+                Nome do Estudante
+                <span class="text-slate-400 font-normal"
+                  >(opcional — exibido no relatório)</span
+                >
+              </label>
+              <input
+                type="text"
+                id="student-name"
+                placeholder="Ex: Maria Clara Silva"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm"
+              />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                id="btn-continue-exam"
+                class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-play"></i> Continuar Simulado
+              </button>
+              <button
+                id="btn-start-exam"
+                class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-rocket"></i> Iniciar Simulado
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TELA 2: AMBIENTE DO SIMULADO                                          -->
+    <!-- ===================================================================== -->
+    <section id="screen-exam" class="hidden flex-1 flex flex-col">
+      <!-- Cabeçalho fixo -->
+      <header
+        class="sticky top-0 z-30 bg-slate-900 text-white shadow-md no-print"
+      >
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3"
+        >
+          <!-- Título e Modo -->
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-sm"
+            >
+              SAEP
+            </div>
+            <div>
+              <h1 class="text-sm sm:text-base font-bold leading-tight">
+                Simulado Técnico em DS
+              </h1>
+              <p id="exam-mode-label" class="text-xs text-slate-400">
+                Em andamento
+              </p>
+            </div>
+          </div>
+
+          <!-- Progresso central -->
+          <div class="hidden md:flex flex-col items-center w-64">
+            <div
+              class="w-full flex justify-between text-xs text-slate-300 mb-1"
+            >
+              <span>Progresso</span>
+              <span id="header-progress-text" class="font-semibold text-white"
+                >0 / 40 respondidas</span
+              >
+            </div>
+            <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+              <div
+                id="header-progress-bar"
+                class="h-full bg-indigo-500 transition-all duration-300"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Cronômetro e Botão Finalizar -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div
+              id="timer-badge"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-mono text-sm sm:text-base font-semibold"
+            >
+              <i class="fa-regular fa-clock text-indigo-400"></i>
+              <span id="timer-display">02:00:00</span>
+            </div>
+
+            <button
+              id="btn-back-report"
+              class="hidden px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              <i class="fa-solid fa-chart-pie mr-1"></i> Voltar ao Relatório
+            </button>
+
+            <button
+              id="btn-open-finish-modal"
+              class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              <i class="fa-solid fa-flag-checkered mr-1"></i> Finalizar
+            </button>
+          </div>
+        </div>
+        <!-- Barra de progresso mobile -->
+        <div class="md:hidden px-4 pb-2">
+          <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+            <span>Progresso</span>
+            <span id="header-progress-text-mobile" class="font-semibold"
+              >0 / 40 respondidas</span
+            >
+          </div>
+          <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+            <div
+              id="header-progress-bar-mobile"
+              class="h-full bg-indigo-500 transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal: Questão + Mapa Lateral -->
+      <main
+        class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1"
+      >
+        <!-- Área da Questão (8 colunas em desktop) -->
+        <div class="lg:col-span-8 space-y-5">
+          <article
+            class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7"
+          >
+            <!-- Badges de Metadados -->
+            <div
+              class="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b border-slate-100"
+            >
+              <span
+                id="q-number-badge"
+                class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold"
+              >
+                Questão 1 de 40
+              </span>
+              <span
+                id="q-uc-badge"
+                class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold"
+              >
+                Unidade Curricular
+              </span>
+              <span
+                id="q-assunto-badge"
+                class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium"
+              >
+                Assunto
+              </span>
+            </div>
+
+            <!-- Capacidade Técnica -->
+            <div
+              class="mb-4 text-xs text-slate-500 flex items-start gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100"
+            >
+              <i class="fa-solid fa-bullseye text-indigo-500 mt-0.5"></i>
+              <div>
+                <span class="font-semibold text-slate-700"
+                  >Capacidade Técnica:</span
+                >
+                <span id="q-capacidade-text"></span>
+              </div>
+            </div>
+
+            <!-- Enunciado -->
+            <div
+              id="q-enunciado"
+              class="text-slate-800 text-base leading-relaxed space-y-3 mb-5"
+            ></div>
+
+            <!-- Bloco de Código (se houver) -->
+            <div
+              id="q-code-wrapper"
+              class="hidden mb-5 rounded-xl overflow-hidden border border-slate-800"
+            >
+              <div
+                class="bg-slate-800 px-4 py-2 text-xs text-slate-300 font-mono flex items-center justify-between"
+              >
+                <span
+                  ><i class="fa-solid fa-terminal mr-1.5 text-indigo-400"></i
+                  >Código / Pseudocódigo</span
+                >
+                <span class="text-slate-400">Leitura Técnica</span>
+              </div>
+              <pre class="code-block p-4 m-0"><code id="q-code"></code></pre>
+            </div>
+
+            <!-- Bloco de Diagrama SVG (se houver) -->
+            <div
+              id="q-svg-wrapper"
+              class="hidden mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto flex justify-center"
+            >
+              <div id="q-svg" class="w-full max-w-2xl"></div>
+            </div>
+
+            <!-- Alternativas -->
+            <div id="q-options" class="space-y-3 mt-6"></div>
+
+            <!-- Botão Confirmar Resposta -->
+            <div
+              id="q-action-bar"
+              class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3"
+            >
+              <p id="q-hint-text" class="text-xs text-slate-500">
+                Selecione uma alternativa e clique em
+                <strong>Confirmar Resposta</strong> para visualizar as
+                justificativas.
+              </p>
+              <button
+                id="btn-confirm-answer"
+                disabled
+                class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+              >
+                <i class="fa-solid fa-check mr-1.5"></i> Confirmar Resposta
+              </button>
+            </div>
+
+            <!-- Painel de Feedback e Justificativas (Exibido após confirmar) -->
+            <div id="q-feedback-panel" class="hidden mt-6 space-y-4">
+              <div
+                id="q-feedback-banner"
+                class="p-4 rounded-xl border flex items-center gap-3"
+              ></div>
+
+              <div class="space-y-2.5">
+                <h3
+                  class="text-sm font-bold text-slate-800 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
+                  Análise Pedagógica de Todas as Alternativas
+                </h3>
+                <div id="q-justifications-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Controles de Navegação Inferior -->
+          <div class="flex items-center justify-between gap-3">
+            <button
+              id="btn-prev-question"
+              class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-sm transition flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <i class="fa-solid fa-arrow-left"></i> Anterior
+            </button>
+
+            <button
+              id="btn-next-question"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Próxima <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel Lateral: Mapa de Questões (4 colunas em desktop) -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2
+                class="font-bold text-slate-900 text-sm flex items-center gap-2"
+              >
+                <i class="fa-solid fa-grid-2 text-indigo-600"></i> Mapa de
+                Questões
+              </h2>
+              <span
+                id="map-stats-mini"
+                class="text-xs font-medium text-slate-500"
+                >0/40</span
+              >
+            </div>
+
+            <!-- Filtro rápido por Unidade Curricular -->
+            <div class="mb-4">
+              <label for="uc-filter" class="sr-only"
+                >Filtrar por Unidade Curricular</label
+              >
+              <select
+                id="uc-filter"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none"
+              >
+                <option value="ALL">Todas as Unidades Curriculares (40)</option>
+                <option value="Lógica de Programação II">
+                  Lógica de Programação II (1–10)
+                </option>
+                <option value="Modelagem de Sistemas">
+                  Modelagem de Sistemas (11–20)
+                </option>
+                <option value="Banco de Dados">Banco de Dados (21–30)</option>
+                <option value="Desenvolvimento de Sistemas I">
+                  Desenvolvimento de Sistemas I (31–40)
+                </option>
+              </select>
+            </div>
+
+            <!-- Grid 1 a 40 -->
+            <div
+              id="question-map-grid"
+              class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"
+            ></div>
+
+            <!-- Legenda -->
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600"
+            >
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"
+                ></span>
+                Não respondida
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-3.5 h-3.5 rounded bg-white border-2 border-indigo-600 inline-block"
+                ></span>
+                Atual
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"
+                ></span>
+                Acertou
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"
+                ></span>
+                Errou
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TELA 3: RELATÓRIO VISUAL DE DESEMPENHO                                -->
+    <!-- ===================================================================== -->
+    <section id="screen-report" class="hidden flex-1 py-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Cabeçalho do Relatório -->
+        <div
+          class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-2"
+            >
+              <i class="fa-solid fa-file-chart-column"></i> Relatório
+              Diagnóstico de Desempenho
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">
+              Resultado do Simulado SAEP
+            </h1>
+            <p id="report-student-meta" class="text-slate-300 text-sm mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button
+              id="btn-review-exam"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+            >
+              <i class="fa-solid fa-magnifying-glass"></i> Revisar Questões
+            </button>
+            <button
+              id="btn-print-report"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+            >
+              <i class="fa-solid fa-print"></i> Imprimir / PDF
+            </button>
+            <button
+              id="btn-restart-exam"
+              class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+            >
+              <i class="fa-solid fa-rotate-right"></i> Refazer
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards de KPIs -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-inside"
+        >
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+            >
+              Aproveitamento Geral
+            </p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span
+                id="kpi-percent"
+                class="text-3xl font-extrabold text-indigo-700"
+                >0%</span
+              >
+              <span class="text-xs text-slate-500">de 40 questões</span>
+            </div>
+            <div
+              class="mt-3 w-full h-2 bg-slate-100 rounded-full overflow-hidden"
+            >
+              <div
+                id="kpi-percent-bar"
+                class="h-full bg-indigo-600 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+            >
+              Acertos / Erros / Em Branco
+            </p>
+            <div class="mt-2 flex items-center gap-3 text-lg font-bold">
+              <span class="text-emerald-600" title="Acertos"
+                ><i class="fa-solid fa-circle-check mr-1"></i
+                ><span id="kpi-correct">0</span></span
+              >
+              <span class="text-rose-600" title="Erros"
+                ><i class="fa-solid fa-circle-xmark mr-1"></i
+                ><span id="kpi-wrong">0</span></span
+              >
+              <span class="text-slate-400" title="Em branco"
+                ><i class="fa-regular fa-circle mr-1"></i
+                ><span id="kpi-blank">0</span></span
+              >
+            </div>
+            <p class="text-xs text-slate-500 mt-2">
+              Questões em branco contam como não pontuadas.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+            >
+              Tempo Utilizado
+            </p>
+            <div class="mt-2 flex items-center gap-2">
+              <i class="fa-solid fa-stopwatch text-amber-500 text-2xl"></i>
+              <span
+                id="kpi-time"
+                class="text-2xl font-extrabold font-mono text-slate-800"
+                >00:00:00</span
+              >
+            </div>
+            <p class="text-xs text-slate-500 mt-2">
+              Limite máximo da avaliação: 02:00:00
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-slate-500"
+            >
+              Classificação
+            </p>
+            <div class="mt-2">
+              <span
+                id="kpi-badge"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold"
+              ></span>
+            </div>
+            <p id="kpi-message" class="text-xs text-slate-600 mt-2"></p>
+          </div>
+        </div>
+
+        <!-- Gráfico Chart.js + Destaques de Diagnóstico -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside">
+          <!-- Gráfico por UC -->
+          <div
+            class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"
+          >
+            <h2 class="text-base font-bold text-slate-900 mb-1">
+              Desempenho por Unidade Curricular (%)
+            </h2>
+            <p class="text-xs text-slate-500 mb-4">
+              Percentual de acertos em cada uma das 4 áreas avaliadas (10
+              questões por UC).
+            </p>
+            <div class="relative h-72 w-full">
+              <canvas id="uc-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Destaques: Pontos Fortes e Pontos de Atenção -->
+          <div class="lg:col-span-5 space-y-4">
+            <div
+              class="bg-emerald-50/70 rounded-2xl p-5 border border-emerald-200"
+            >
+              <h3
+                class="text-sm font-bold text-emerald-900 flex items-center gap-2 mb-3"
+              >
+                <i class="fa-solid fa-trophy text-emerald-600"></i> Maiores
+                Acertos (Pontos Fortes)
+              </h3>
+              <ul
+                id="report-strengths"
+                class="space-y-2 text-xs text-emerald-950"
+              ></ul>
+            </div>
+
+            <div class="bg-rose-50/70 rounded-2xl p-5 border border-rose-200">
+              <h3
+                class="text-sm font-bold text-rose-900 flex items-center gap-2 mb-3"
+              >
+                <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                Principais Pontos de Atenção (Mais Erros)
+              </h3>
+              <ul
+                id="report-weaknesses"
+                class="space-y-2 text-xs text-rose-950"
+              ></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhamento Completo em Abas -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+        >
+          <div
+            class="border-b border-slate-200 px-6 pt-5 flex flex-wrap items-center justify-between gap-4 no-print"
+          >
+            <h2 class="text-base font-bold text-slate-900 pb-3">
+              Detalhamento Analítico
+            </h2>
+            <div class="flex gap-2" role="tablist">
+              <button
+                data-tab="tab-uc"
+                class="report-tab-btn px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 cursor-pointer"
+              >
+                Unidades Curriculares
+              </button>
+              <button
+                data-tab="tab-assunto"
+                class="report-tab-btn px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer"
+              >
+                Assuntos / Conhecimentos
+              </button>
+              <button
+                data-tab="tab-capacidade"
+                class="report-tab-btn px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer"
+              >
+                Capacidades Técnicas
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-8">
+            <!-- Aba 1: UC -->
+            <div id="tab-uc" class="report-tab-panel print-show-all">
+              <h3
+                class="text-sm font-bold text-slate-800 mb-3 hidden print:block"
+              >
+                1. Desempenho por Unidade Curricular
+              </h3>
+              <div id="table-uc" class="space-y-3"></div>
+            </div>
+
+            <!-- Aba 2: Assunto -->
+            <div
+              id="tab-assunto"
+              class="report-tab-panel hidden print-show-all"
+            >
+              <h3
+                class="text-sm font-bold text-slate-800 mb-3 hidden print:block"
+              >
+                2. Desempenho por Assunto / Conhecimento
+              </h3>
+              <div id="table-assunto" class="space-y-3"></div>
+            </div>
+
+            <!-- Aba 3: Capacidade Técnica -->
+            <div
+              id="tab-capacidade"
+              class="report-tab-panel hidden print-show-all"
+            >
+              <h3
+                class="text-sm font-bold text-slate-800 mb-3 hidden print:block"
+              >
+                3. Desempenho por Capacidade Técnica
+              </h3>
+              <div id="table-capacidade" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CUSTOMIZADO DE CONFIRMAÇÃO (SEM alert/confirm)                  -->
+    <!-- ===================================================================== -->
+    <div
+      id="modal-overlay"
+      class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4"
+      >
+        <div class="flex items-start gap-3">
+          <div
+            id="modal-icon"
+            class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-circle-question text-lg"></i>
+          </div>
+          <div>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900">
+              Confirmar ação
+            </h3>
+            <p id="modal-message" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button
+            id="modal-cancel"
+            class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            id="modal-confirm"
+            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer"
+          >
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: BANCO DE 40 QUESTÕES INÉDITAS + LÓGICA DA PLATAFORMA      -->
+    <!-- ===================================================================== -->
+    <script>
+      /**
+       * BANCO DE DADOS COM EXATAMENTE 40 QUESTÕES INÉDITAS (10 POR UNIDADE CURRICULAR)
+       * Inspiradas na matriz SAEP - Técnico em Desenvolvimento de Sistemas.
+       */
+      const QUESTIONS = [
+        // =====================================================================
+        // UNIDADE CURRICULAR 1: Lógica de Programação II (Questões 1 a 10)
+        // =====================================================================
+        {
+          id: 1,
+          uc: "Lógica de Programação II",
+          assunto: "Operadores Aritméticos e Variáveis",
+          capacidadeTecnica:
+            "Desenvolver algoritmos utilizando expressões aritméticas.",
+          enunciado:
+            "Um desenvolvedor criou um algoritmo em Portugol para auxiliar um entregador a calcular a velocidade média de suas rotas diárias. Entretanto, a linha 8 foi deixada em branco. Qual operação aritmética deve ser inserida na linha 8 para que o programa exiba corretamente a velocidade média?",
+          codigo: `1  funcao inicio()
+2  {
+3      real distancia, tempo, velocidadeMedia
+4      escreva("Informe a distância percorrida (km): ")
+5      leia(distancia)
+6      escreva("Informe o tempo gasto (horas): ")
+7      leia(tempo)
+8      // <--- INSERIR OPERAÇÃO AQUI
+9      escreva("A velocidade média foi de: ", velocidadeMedia, " km/h")
+10 }`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "velocidadeMedia = km / horas",
+              justificativa:
+                "Incorreta. As variáveis 'km' e 'horas' não foram declaradas no algoritmo; os identificadores declarados na linha 3 são 'distancia' e 'tempo'.",
+            },
+            {
+              letra: "B",
+              texto: "velocidadeMedia = tempo / distancia",
+              justificativa:
+                "Incorreta. A fórmula física da velocidade média divide a distância pelo tempo, e não o tempo pela distância.",
+            },
+            {
+              letra: "C",
+              texto: "velocidadeMedia = distancia / tempo",
+              justificativa:
+                "Correta! Utiliza exatamente os nomes das variáveis declaradas ('distancia', 'tempo' e 'velocidadeMedia') e aplica a operação correta de divisão para obter km/h.",
+            },
+            {
+              letra: "D",
+              texto: "media = distancia / tempo",
+              justificativa:
+                "Incorreta. A variável 'media' não foi declarada e a linha 9 exibe o conteúdo da variável 'velocidadeMedia', que permaneceria sem valor atribuído.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 2,
+          uc: "Lógica de Programação II",
+          assunto: "Estruturas de Dados (Fila - FIFO)",
+          capacidadeTecnica:
+            "Selecionar estruturas de dados adequadas ao problema computacional.",
+          enunciado:
+            "Uma empresa está implementando um servidor de impressão em rede para atender dezenas de funcionários simultaneamente. A regra fundamental é que os documentos enviados devem ser impressos estritamente na ordem de chegada (o primeiro documento recebido deve ser o primeiro a ser impresso). Qual estrutura de dados é a mais adequada para essa triagem?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Fila (Queue)",
+              justificativa:
+                "Correta! A Fila segue o princípio FIFO (First-In, First-Out), garantindo que o primeiro documento enviado seja exatamente o primeiro a ser processado pela impressora.",
+            },
+            {
+              letra: "B",
+              texto: "Pilha (Stack)",
+              justificativa:
+                "Incorreta. A Pilha segue o princípio LIFO (Last-In, First-Out), o que faria o último documento enviado ser impresso primeiro, violando a ordem de chegada.",
+            },
+            {
+              letra: "C",
+              texto: "Árvore Binária",
+              justificativa:
+                "Incorreta. Árvores são estruturas hierárquicas voltadas para busca e organização ordenada, não sendo o modelo nativo para processamento sequencial por ordem de chegada.",
+            },
+            {
+              letra: "D",
+              texto: "Grafo Não Direcionado",
+              justificativa:
+                "Incorreta. Grafos representam redes de conexões entre vértices e arestas, sendo inadequados para uma fila sequencial simples de impressão.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 3,
+          uc: "Lógica de Programação II",
+          assunto: "Laços de Repetição (Enquanto)",
+          capacidadeTecnica:
+            "Analisar e depurar estruturas de repetição por teste de mesa.",
+          enunciado:
+            "Analise o pseudocódigo abaixo, que utiliza uma estrutura de repetição pré-testada. Ao executá-lo, qual será exatamente a saída exibida na tela?",
+          codigo: `iniciar
+    inteiro contador
+    contador <- 1
+    enquanto contador <= 4 faça
+        escrever contador * 2
+        contador <- contador + 1
+    fimenquanto
+fim`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "1 2 3 4",
+              justificativa:
+                "Incorreta. O comando 'escrever' não imprime diretamente 'contador', mas sim o resultado da multiplicação 'contador * 2'.",
+            },
+            {
+              letra: "B",
+              texto: "2 4 6 8",
+              justificativa:
+                "Correta! Para contador = 1, 2, 3 e 4, o algoritmo calcula e exibe respectivamente 1*2=2, 2*2=4, 3*2=6 e 4*2=8. Quando contador chega a 5, o laço encerra.",
+            },
+            {
+              letra: "C",
+              texto: "2 4 6 8 10",
+              justificativa:
+                "Incorreta. A condição de parada é 'contador <= 4', portanto o valor 5 não entra no laço e 10 não é exibido.",
+            },
+            {
+              letra: "D",
+              texto: "2 2 2 2",
+              justificativa:
+                "Incorreta. A variável 'contador' é incrementada em 1 a cada iteração, alterando o valor multiplicado por 2 a cada passo.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 4,
+          uc: "Lógica de Programação II",
+          assunto: "Estruturas Condicionais e Constantes",
+          capacidadeTecnica:
+            "Implementar lógica condicional combinada a expressões aritméticas.",
+          enunciado:
+            "Em um sistema escolar desenvolvido em Portugol, o código abaixo verifica se um estudante atingiu a média mínima de aprovação (7.0) e, caso contrário, informa quantos pontos faltaram. Qual expressão deve ser escrita na linha 7 para que o algoritmo funcione corretamente usando a constante definida?",
+          codigo: `1  funcao inicio()
+2  {
+3      const real MEDIA_APROVACAO = 7.0
+4      real notaFinal, pontosFaltantes
+5      escreva("Digite sua nota final: ")
+6      leia(notaFinal)
+7      // <--- INSERIR EXPRESSÃO AQUI
+8      se (pontosFaltantes > 0)
+9      {
+10         escreva("Faltaram ", pontosFaltantes, " ponto(s) para aprovação.")
+11     }
+12     senao
+13     {
+14         escreva("Parabéns! Você foi aprovado.")
+15     }
+16 }`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "pontosFaltantes = notaFinal - MEDIA_APROVACAO",
+              justificativa:
+                "Incorreta. Se a nota for 5.0, o cálculo resultaria em -2.0, que não é maior que 0, fazendo o sistema aprovar incorretamente o aluno.",
+            },
+            {
+              letra: "B",
+              texto: "pontosFaltantes = MEDIA_APROVACAO + notaFinal",
+              justificativa:
+                "Incorreta. Somar a média com a nota sempre gerará um valor positivo (para notas positivas), reprovando até alunos com nota 10.",
+            },
+            {
+              letra: "C",
+              texto: "pontosFaltantes = MEDIA_APROVACAO - notaFinal",
+              justificativa:
+                "Correta! Subtraindo a nota da constante MEDIA_APROVACAO, qualquer nota abaixo de 7.0 gera um valor positivo em 'pontosFaltantes', entrando no bloco 'se' com a diferença exata.",
+            },
+            {
+              letra: "D",
+              texto: "MEDIA_APROVACAO = 7.0 - notaFinal",
+              justificativa:
+                "Incorreta. 'MEDIA_APROVACAO' é uma constante ('const') e não pode ter seu valor reatribuído, além de deixar 'pontosFaltantes' sem inicialização.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 5,
+          uc: "Lógica de Programação II",
+          assunto: "Laços de Repetição (Para) e Acumuladores",
+          capacidadeTecnica:
+            "Avaliar a execução de algoritmos iterativos com acumuladores.",
+          enunciado:
+            "Um estagiário precisa validar o resultado de um algoritmo que acumula valores dentro de um laço 'para'. Realize o teste de mesa no pseudocódigo a seguir e determine qual será o valor final exibido para a variável 'soma'.",
+          codigo: `inicio
+    inteiro i, soma
+    soma <- 0
+    para i de 1 ate 4 faca
+        soma <- soma + (i * 2)
+    fimpara
+    exibir soma
+fim`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "10",
+              justificativa:
+                "Incorreta. 10 seria o resultado apenas da soma de 1+2+3+4, desconsiderando a multiplicação por 2 em cada iteração.",
+            },
+            {
+              letra: "B",
+              texto: "12",
+              justificativa:
+                "Incorreta. 12 corresponde à soma apenas até i = 3 (2 + 4 + 6), ignorando a última iteração (i = 4).",
+            },
+            {
+              letra: "C",
+              texto: "16",
+              justificativa:
+                "Incorreta. O cálculo acumula os resultados de cada iteração (2 + 4 + 6 + 8), e não apenas 4 * 4.",
+            },
+            {
+              letra: "D",
+              texto: "20",
+              justificativa:
+                "Correta! Iterações: i=1 -> soma=0+2=2; i=2 -> soma=2+4=6; i=3 -> soma=6+6=12; i=4 -> soma=12+8=20.",
+            },
+          ],
+          correta: 3,
+        },
+        {
+          id: 6,
+          uc: "Lógica de Programação II",
+          assunto: "Expressões Aritméticas e Porcentagem",
+          capacidadeTecnica:
+            "Traduzir regras de cálculo financeiro em expressões lógicas e aritméticas.",
+          enunciado:
+            "No desenvolvimento de um módulo de folha de pagamento, uma regra determina que funcionários da faixa inicial sofrem um desconto de 8% de INSS sobre o salário base. Qual expressão aritmética calcula corretamente o salário líquido após esse desconto?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "salario_liquido = salario_base + (salario_base * 0.08)",
+              justificativa:
+                "Incorreta. O operador de adição (+) acrescentaria 8% ao salário em vez de aplicar o desconto.",
+            },
+            {
+              letra: "B",
+              texto: "salario_liquido = salario_base - (salario_base * 0.08)",
+              justificativa:
+                "Correta! Calcula 8% (0.08) sobre o salário base e subtrai esse valor do salário original, obtendo o salário líquido.",
+            },
+            {
+              letra: "C",
+              texto: "salario_liquido = salario_base - (salario_base * 0.8)",
+              justificativa:
+                "Incorreta. O fator 0.8 representa 80%, e não 8% (que em decimal corresponde a 0.08).",
+            },
+            {
+              letra: "D",
+              texto: "salario_liquido = salario_base - 8",
+              justificativa:
+                "Incorreta. Subtrai um valor fixo de 8 reais em vez de calcular o percentual proporcional de 8% sobre o salário base.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 7,
+          uc: "Lógica de Programação II",
+          assunto: "Tipos de Dados Primitivos",
+          capacidadeTecnica:
+            "Identificar e aplicar tipos de dados primitivos em algoritmos.",
+          enunciado:
+            "Um sistema de controle de acesso por catraca em uma academia precisa armazenar em uma variável apenas a informação se a mensalidade do aluno está em dia (verdadeiro) ou atrasada (falso), para liberar ou bloquear a passagem. Qual tipo de dado primitivo deve ser utilizado?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Lógico (Booleano)",
+              justificativa:
+                "Correta! O tipo Lógico (Booleano) é o tipo primitivo projetado especificamente para armazenar apenas dois estados: verdadeiro (true) ou falso (false).",
+            },
+            {
+              letra: "B",
+              texto: "Real (Ponto Flutuante)",
+              justificativa:
+                "Incorreta. O tipo Real armazena números com casas decimais, desperdiçando memória e não expressando semanticamente uma condição binária.",
+            },
+            {
+              letra: "C",
+              texto: "Vetor",
+              justificativa:
+                "Incorreta. Vetor não é um tipo primitivo, mas sim uma estrutura de dados composta/homogênea usada para armazenar coleções de elementos.",
+            },
+            {
+              letra: "D",
+              texto: "Caractere",
+              justificativa:
+                "Incorreta. Embora seja possível guardar 'S' ou 'N', o tipo primitivo semanticamente adequado para valores verdadeiro/falso é o Lógico.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 8,
+          uc: "Lógica de Programação II",
+          assunto: "Funções e Manipulação de Strings",
+          capacidadeTecnica:
+            "Modularizar soluções utilizando funções e manipulação de texto.",
+          enunciado:
+            "Uma clínica médica solicitou uma função simples, sem uso de bibliotecas externas, que receba o nome do paciente e o horário da consulta e retorne uma mensagem clara de lembrete para exibição na tela. Qual abordagem atende diretamente a esse requisito?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Converter o nome do paciente em número inteiro e somar com o horário.",
+              justificativa:
+                "Incorreta. Não faz sentido aritmético nem funcional converter nomes em inteiros para gerar uma mensagem textual.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Concatenar o nome do paciente e o horário em uma única string formatada.",
+              justificativa:
+                "Correta! A concatenação de strings é a técnica nativa, simples e sem dependências externas ideal para compor mensagens legíveis ao usuário.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Criar uma matriz bidimensional para armazenar cada letra separadamente antes de imprimir.",
+              justificativa:
+                "Incorreta. Adiciona complexidade desnecessária para uma tarefa simples de formatação de texto.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Descartar o horário e exibir apenas o primeiro nome do paciente.",
+              justificativa:
+                "Incorreta. Não atende ao requisito de informar ambos os dados (nome e horário) no lembrete.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 9,
+          uc: "Lógica de Programação II",
+          assunto: "Estruturas de Dados (Pilha - LIFO)",
+          capacidadeTecnica:
+            "Simular operações de empilhamento (PUSH) e desempilhamento (POP).",
+          enunciado:
+            "O botão 'Voltar' de um navegador web utiliza uma Pilha (LIFO) para registrar as páginas visitadas. Cada acesso executa um PUSH e cada clique em 'Voltar' executa um POP. Considere a sequência iniciada com a pilha vazia:\n1. PUSH 'Home'\n2. PUSH 'Cursos'\n3. PUSH 'Sobre'\n4. POP\n5. PUSH 'Contato'\n6. POP\n7. PUSH 'Login'\n\nQual será o estado final da pilha, lido da base para o topo?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "[Home, Cursos, Sobre, Contato, Login]",
+              justificativa:
+                "Incorreta. Essa opção ignora as duas operações de POP que removeram 'Sobre' e 'Contato' do topo.",
+            },
+            {
+              letra: "B",
+              texto: "[Login, Cursos, Home]",
+              justificativa:
+                "Incorreta. Essa sequência está invertida (do topo para a base), enquanto o enunciado pede da base para o topo.",
+            },
+            {
+              letra: "C",
+              texto: "[Home, Cursos, Login]",
+              justificativa:
+                "Correta! Passo a passo: [Home] -> [Home, Cursos] -> [Home, Cursos, Sobre] -> POP remove 'Sobre' -> [Home, Cursos, Contato] -> POP remove 'Contato' -> PUSH 'Login' -> [Home, Cursos, Login].",
+            },
+            {
+              letra: "D",
+              texto: "[Cursos, Login]",
+              justificativa:
+                "Incorreta. O elemento 'Home' está na base da pilha e nunca foi removido por nenhuma operação de POP.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 10,
+          uc: "Lógica de Programação II",
+          assunto: "Implementação de Pilha com Vetores",
+          capacidadeTecnica:
+            "Interpretar código-fonte de estruturas de dados lineares.",
+          enunciado:
+            "Observe a implementação de uma pilha utilizando vetor em Portugol. Qual será a saída exata exibida no console ao executar a função inicio()?",
+          codigo: `programa
+{
+    inteiro pilha[5]
+    inteiro topo = -1
+
+    funcao inicio()
+    {
+        empilhar(100)
+        empilhar(200)
+        empilhar(300)
+        escreva("Removido: ", desempilhar(), "\\n")
+        escreva("Removido: ", desempilhar(), "\\n")
+    }
+
+    funcao empilhar(inteiro valor)
+    {
+        se (topo < 4) {
+            topo = topo + 1
+            pilha[topo] = valor
+        }
+    }
+
+    funcao inteiro desempilhar()
+    {
+        se (topo >= 0) {
+            inteiro v = pilha[topo]
+            topo = topo - 1
+            retorne v
+        }
+        retorne -1
+    }
+}`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Removido: 100 | Removido: 200",
+              justificativa:
+                "Incorreta. Esse seria o comportamento de uma Fila (FIFO). Na Pilha (LIFO), o último elemento inserido (300) sai primeiro.",
+            },
+            {
+              letra: "B",
+              texto: "Removido: 300 | Removido: 200",
+              justificativa:
+                "Correta! Após empilhar 100, 200 e 300, topo vale 2 (valor 300). O primeiro desempilhar() retorna 300 e reduz topo para 1; o segundo retorna 200.",
+            },
+            {
+              letra: "C",
+              texto: "Removido: 300 | Removido: 100",
+              justificativa:
+                "Incorreta. Entre 300 e 100 encontra-se o elemento 200 na posição 1 do vetor, que é desempilhado antes do 100.",
+            },
+            {
+              letra: "D",
+              texto: "Removido: -1 | Removido: -1",
+              justificativa:
+                "Incorreta. O retorno -1 só ocorreria se a pilha estivesse vazia (topo < 0), mas três elementos foram empilhados antes.",
+            },
+          ],
+          correta: 1,
+        },
+
+        // =====================================================================
+        // UNIDADE CURRICULAR 2: Modelagem de Sistemas (Questões 11 a 20)
+        // =====================================================================
+        {
+          id: 11,
+          uc: "Modelagem de Sistemas",
+          assunto: "Diagrama de Classes e Documentação",
+          capacidadeTecnica:
+            "Documentar a estrutura estática de sistemas utilizando UML.",
+          enunciado:
+            "Um analista foi contratado para documentar a arquitetura de um sistema de gestão hospitalar que integra cadastros de pacientes, consultas e prontuários. Para representar claramente a estrutura estática de dados, atributos, métodos e relacionamentos entre essas entidades do sistema, qual artefato UML é essencial elaborar?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Diagrama de Classes",
+              justificativa:
+                "Correta! O Diagrama de Classes é o principal diagrama estrutural da UML para representar entidades, atributos, operações e os relacionamentos estáticos do sistema.",
+            },
+            {
+              letra: "B",
+              texto: "Plano de Contingência de Rede",
+              justificativa:
+                "Incorreta. O plano de contingência trata de continuidade operacional e recuperação de falhas, não da modelagem da estrutura de dados.",
+            },
+            {
+              letra: "C",
+              texto: "Teste de Estresse de Servidor",
+              justificativa:
+                "Incorreta. Testes de estresse avaliam o limite de carga da infraestrutura, mas não documentam entidades e relacionamentos.",
+            },
+            {
+              letra: "D",
+              texto: "Manual do Usuário Final",
+              justificativa:
+                "Incorreta. O manual do usuário explica como operar as telas do sistema, não a estrutura interna de classes e relacionamentos.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 12,
+          uc: "Modelagem de Sistemas",
+          assunto: "Requisitos e Regras de Negócio",
+          capacidadeTecnica:
+            "Compreender o domínio do problema antes da implementação.",
+          enunciado:
+            "Uma equipe está iniciando a modelagem de um aplicativo de delivery para uma rede de farmácias, que envolverá envio de receitas médicas, controle de estoque e entrega expressa. Para garantir a plena compreensão das funcionalidades que o sistema deve oferecer, qual aspecto deve ser priorizado inicialmente?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Escolher a paleta de cores e as animações dos botões.",
+              justificativa:
+                "Incorreta. O design visual detalhado ocorre após o entendimento claro do que o sistema precisa fazer.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Mapear e compreender os requisitos e as regras de negócio do sistema.",
+              justificativa:
+                "Correta! Entender requisitos e regras de negócio (como validação de receitas controladas) é a base indispensável antes de projetar telas, banco de dados ou código.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Configurar o servidor de produção em nuvem imediatamente.",
+              justificativa:
+                "Incorreta. Provisionar infraestrutura de produção antes de saber os requisitos do software gera retrabalho e custos desnecessários.",
+            },
+            {
+              letra: "D",
+              texto: "Definir a ferramenta de backup automático dos logs.",
+              justificativa:
+                "Incorreta. Embora importante na operação, não é o aspecto prioritário para compreender as funcionalidades do negócio.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 13,
+          uc: "Modelagem de Sistemas",
+          assunto: "Requisitos Funcionais vs Não Funcionais",
+          capacidadeTecnica:
+            "Classificar requisitos de software em funcionais e não funcionais.",
+          enunciado:
+            "Durante a análise de um sistema de reservas de hotel, foram levantados quatro requisitos:\n1. Permitir que o hóspede realize check-in online.\n2. Gerar recibo da hospedagem em PDF.\n3. Garantir tempo de resposta inferior a 2 segundos nas buscas.\n4. Criptografar os dados do cartão de crédito do cliente.\n\nComo esses requisitos devem ser classificados?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Funcionais: 3 e 4. Não funcionais: 1 e 2.",
+              justificativa:
+                "Incorreta. A classificação foi invertida: tempo de resposta e criptografia são atributos de qualidade/restrições (não funcionais).",
+            },
+            {
+              letra: "B",
+              texto: "Funcionais: 1, 2 e 4. Não funcionais: 3.",
+              justificativa:
+                "Incorreta. A criptografia de dados é um requisito de segurança, classificado como requisito não funcional.",
+            },
+            {
+              letra: "C",
+              texto: "Funcionais: 1 e 2. Não funcionais: 3 e 4.",
+              justificativa:
+                "Correta! Check-in online e geração de recibo são ações/serviços do sistema (Funcionais); desempenho (< 2s) e segurança (criptografia) são restrições de qualidade (Não Funcionais).",
+            },
+            {
+              letra: "D",
+              texto: "Funcionais: 1 e 3. Não funcionais: 2 e 4.",
+              justificativa:
+                "Incorreta. Gerar recibo em PDF é uma funcionalidade direta (RF), enquanto tempo de resposta é um critério de desempenho (RNF).",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 14,
+          uc: "Modelagem de Sistemas",
+          assunto: "Técnicas de Levantamento de Requisitos",
+          capacidadeTecnica:
+            "Aplicar técnicas de elicitação e modelagem de processos.",
+          enunciado:
+            "Um analista precisa desenvolver um sistema para uma transportadora e necessita entender detalhadamente o fluxo operacional desde o recebimento das encomendas, passando pela triagem, até o despacho nos caminhões, para então identificar os requisitos do software. Qual técnica é a mais indicada?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Teste de unidade automatizado.",
+              justificativa:
+                "Incorreta. Testes de unidade validam trechos de código já escritos, não servem para elicitar requisitos iniciais.",
+            },
+            {
+              letra: "B",
+              texto: "Refatoração de banco de dados.",
+              justificativa:
+                "Incorreta. Refatoração melhora uma estrutura já existente, não levanta o fluxo operacional do negócio.",
+            },
+            {
+              letra: "C",
+              texto: "Compilação incremental.",
+              justificativa:
+                "Incorreta. Trata-se de uma prática de construção de código, sem relação com levantamento de requisitos.",
+            },
+            {
+              letra: "D",
+              texto: "Modelagem de processos de negócio.",
+              justificativa:
+                "Correta! A modelagem de processos de negócio (como BPMN) mapeia atividades, fluxos e regras operacionais da organização, revelando os requisitos do sistema.",
+            },
+          ],
+          correta: 3,
+        },
+        {
+          id: 15,
+          uc: "Modelagem de Sistemas",
+          assunto: "Diagrama de Casos de Uso",
+          capacidadeTecnica:
+            "Modelar interações entre atores e funcionalidades do sistema.",
+          enunciado:
+            "Uma startup está criando uma plataforma de cursos online e deseja apresentar de forma visual e de alto nível quais funcionalidades (como assistir aulas, emitir certificado e publicar módulos) estarão disponíveis para cada perfil de usuário (Aluno e Instrutor). Qual diagrama UML deve ser utilizado?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Diagrama de Implantação",
+              justificativa:
+                "Incorreta. O Diagrama de Implantação mostra a arquitetura física de hardware, servidores e nós de rede.",
+            },
+            {
+              letra: "B",
+              texto: "Diagrama de Casos de Uso",
+              justificativa:
+                "Correta! O Diagrama de Casos de Uso representa exatamente os atores externos (Aluno, Instrutor) e suas interações com as funcionalidades (casos de uso) do sistema.",
+            },
+            {
+              letra: "C",
+              texto: "Diagrama de Componentes",
+              justificativa:
+                "Incorreta. Foca na organização física de módulos de software, bibliotecas e interfaces técnicas.",
+            },
+            {
+              letra: "D",
+              texto: "Diagrama de Pacotes",
+              justificativa:
+                "Incorreta. Serve para agrupar elementos do modelo em namespaces ou módulos lógicos, não para mapear atores e funcionalidades.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 16,
+          uc: "Modelagem de Sistemas",
+          assunto: "Conceito de Requisitos Funcionais",
+          capacidadeTecnica:
+            "Diferenciar conceitos fundamentais da engenharia de requisitos.",
+          enunciado:
+            "Na fase de concepção de um sistema de gestão para academias, a equipe lista todas as ações específicas que o software deve ser capaz de executar, como cadastrar alunos, registrar avaliações físicas e controlar a frequência. Qual termo da Engenharia de Software descreve essas ações?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Requisitos funcionais.",
+              justificativa:
+                "Correta! Requisitos funcionais definem exatamente o que o sistema deve fazer: suas funcionalidades, entradas, processamentos e saídas.",
+            },
+            {
+              letra: "B",
+              texto: "Requisitos não funcionais.",
+              justificativa:
+                "Incorreta. Requisitos não funcionais descrevem restrições e qualidades (como desempenho, portabilidade e disponibilidade), e não as ações do negócio.",
+            },
+            {
+              letra: "C",
+              texto: "Restrições de hardware.",
+              justificativa:
+                "Incorreta. Restrições de hardware referem-se a limites físicos de memória, processador ou equipamentos.",
+            },
+            {
+              letra: "D",
+              texto: "Padrões de indentação.",
+              justificativa:
+                "Incorreta. Indentação é uma boa prática de formatação de código-fonte, sem relação com definição de escopo.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 17,
+          uc: "Modelagem de Sistemas",
+          assunto: "Prototipação de Interfaces (Wireframe)",
+          capacidadeTecnica:
+            "Projetar a estrutura visual e usabilidade de interfaces.",
+          enunciado:
+            "Um desenvolvedor está projetando um aplicativo mobile para uma cafeteria artesanal. Antes de definir cores definitivas ou escrever o código das telas, ele precisa criar um esboço estrutural de baixa fidelidade mostrando a disposição de menus, botões, imagens e cards de produtos. Qual técnica de modelagem de interface deve ser utilizada?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Diagrama de Sequência.",
+              justificativa:
+                "Incorreta. O Diagrama de Sequência mostra a troca de mensagens entre objetos ao longo do tempo, não o layout de telas.",
+            },
+            {
+              letra: "B",
+              texto: "Wireframe.",
+              justificativa:
+                "Correta! O wireframe é um esqueleto visual de baixa fidelidade que define a hierarquia de informações e a organização estrutural dos elementos da interface.",
+            },
+            {
+              letra: "C",
+              texto: "Dicionário de Dados.",
+              justificativa:
+                "Incorreta. O Dicionário de Dados documenta metadados, tipos e tamanhos dos campos do banco de dados.",
+            },
+            {
+              letra: "D",
+              texto: "Diagrama de Estados.",
+              justificativa:
+                "Incorreta. Representa as transições de estado de um objeto durante seu ciclo de vida, não o desenho da interface.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 18,
+          uc: "Modelagem de Sistemas",
+          assunto: "Interpretação de Diagrama de Casos de Uso",
+          capacidadeTecnica:
+            "Analisar permissões e fronteiras de sistemas em diagramas UML.",
+          enunciado:
+            "Observe o Diagrama de Casos de Uso abaixo, que representa dois sistemas de uma clínica ('Sistema da Recepção' e 'Sistema Financeiro'). Por política de segurança, decidiu-se que o perfil 'Auxiliar' terá acesso APENAS às funções que o 'Atendente' executa dentro do 'Sistema da Recepção', ficando bloqueado do 'Sistema Financeiro'. Quais casos de uso o Auxiliar poderá executar?",
+          diagramaSvg: `<svg viewBox="0 0 680 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="120" y="15" width="190" height="230" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <text x="215" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">SISTEMA DA RECEPÇÃO</text>
+          <ellipse cx="215" cy="78" rx="72" ry="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+          <text x="215" y="82" text-anchor="middle" font-size="11" fill="#1e1b4b">AGENDAR CONSULTA</text>
+          <ellipse cx="215" cy="138" rx="72" ry="20" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+          <text x="215" y="142" text-anchor="middle" font-size="11" fill="#1e1b4b">CONFIRMAR PRESENÇA</text>
+          <ellipse cx="215" cy="198" rx="72" ry="20" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+          <text x="215" y="202" text-anchor="middle" font-size="11" fill="#334155">CONSULTAR HORÁRIO</text>
+
+          <rect x="430" y="15" width="190" height="230" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <text x="525" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">SISTEMA FINANCEIRO</text>
+          <ellipse cx="525" cy="95" rx="72" ry="20" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="525" y="99" text-anchor="middle" font-size="11" fill="#881337">EMITIR BOLETO</text>
+          <ellipse cx="525" cy="175" rx="72" ry="20" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="525" y="179" text-anchor="middle" font-size="11" fill="#881337">FECHAR CAIXA</text>
+
+          <!-- Ator Paciente -->
+          <circle cx="45" cy="170" r="11" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <line x1="45" y1="181" x2="45" y2="210" stroke="#0f172a" stroke-width="2"/>
+          <line x1="28" y1="192" x2="62" y2="192" stroke="#0f172a" stroke-width="2"/>
+          <line x1="45" y1="210" x2="32" y2="230" stroke="#0f172a" stroke-width="2"/>
+          <line x1="45" y1="210" x2="58" y2="230" stroke="#0f172a" stroke-width="2"/>
+          <text x="45" y="246" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">PACIENTE</text>
+
+          <!-- Ator Atendente -->
+          <circle cx="370" cy="90" r="11" fill="none" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="370" y1="101" x2="370" y2="130" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="353" y1="112" x2="387" y2="112" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="370" y1="130" x2="357" y2="150" stroke="#4f46e5" stroke-width="2"/>
+          <line x1="370" y1="130" x2="383" y2="150" stroke="#4f46e5" stroke-width="2"/>
+          <text x="370" y="166" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">ATENDENTE</text>
+
+          <!-- Associações -->
+          <line x1="62" y1="195" x2="143" y2="198" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="353" y1="105" x2="287" y2="78" stroke="#4f46e5" stroke-width="1.8"/>
+          <line x1="353" y1="118" x2="287" y2="138" stroke="#4f46e5" stroke-width="1.8"/>
+          <line x1="387" y1="108" x2="453" y2="95" stroke="#e11d48" stroke-width="1.8"/>
+        </svg>`,
+          alternativas: [
+            {
+              letra: "A",
+              texto: "AGENDAR CONSULTA e CONFIRMAR PRESENÇA",
+              justificativa:
+                "Correta! No diagrama, o Atendente está ligado a 'Agendar Consulta' e 'Confirmar Presença' dentro do Sistema da Recepção. 'Emitir Boleto' pertence ao Sistema Financeiro (bloqueado).",
+            },
+            {
+              letra: "B",
+              texto: "AGENDAR CONSULTA, CONFIRMAR PRESENÇA e EMITIR BOLETO",
+              justificativa:
+                "Incorreta. 'Emitir Boleto' está dentro da fronteira do Sistema Financeiro, ao qual o Auxiliar não terá mais acesso.",
+            },
+            {
+              letra: "C",
+              texto: "CONSULTAR HORÁRIO e FECHAR CAIXA",
+              justificativa:
+                "Incorreta. 'Consultar Horário' está associado ao Paciente e 'Fechar Caixa' pertence ao Sistema Financeiro (e nem sequer está ligado ao Atendente).",
+            },
+            {
+              letra: "D",
+              texto: "EMITIR BOLETO e FECHAR CAIXA",
+              justificativa:
+                "Incorreta. Ambas as funções pertencem ao Sistema Financeiro, justamente o módulo bloqueado para o Auxiliar.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 19,
+          uc: "Modelagem de Sistemas",
+          assunto: "Identificação de Requisito Funcional",
+          capacidadeTecnica:
+            "Distinguir requisitos funcionais de restrições de qualidade.",
+          enunciado:
+            "Uma empresa de logística está especificando um sistema de gestão de frotas. Dentre as afirmações abaixo, qual delas representa um REQUISITO FUNCIONAL do sistema?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "O sistema deve carregar o painel principal em menos de 1,5 segundo.",
+              justificativa:
+                "Incorreta. Trata-se de um requisito não funcional de desempenho.",
+            },
+            {
+              letra: "B",
+              texto:
+                "A interface deve ser intuitiva e adaptável a telas de tablets e smartphones.",
+              justificativa:
+                "Incorreta. Trata-se de um requisito não funcional de usabilidade/responsividade.",
+            },
+            {
+              letra: "C",
+              texto:
+                "O acesso ao módulo administrativo deve exigir autenticação em dois fatores.",
+              justificativa:
+                "Incorreta. Trata-se de um requisito não funcional de segurança.",
+            },
+            {
+              letra: "D",
+              texto:
+                "O sistema deve emitir um alerta automático de manutenção preventiva quando um veículo atingir 10.000 km rodados.",
+              justificativa:
+                "Correta! Descreve uma funcionalidade/comportamento específico ligado diretamente à regra de negócio da gestão de frotas.",
+            },
+          ],
+          correta: 3,
+        },
+        {
+          id: 20,
+          uc: "Modelagem de Sistemas",
+          assunto: "Documentação de Requisitos (ERS)",
+          capacidadeTecnica:
+            "Formalizar requisitos em documentos técnicos padronizados.",
+          enunciado:
+            "Para evitar ambiguidades entre o cliente e a equipe de desenvolvimento de um novo ERP corporativo, o analista precisa elaborar um documento formal que detalhe minuciosamente todas as funcionalidades, restrições e critérios de aceitação do software. Qual é esse documento?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Especificação de Requisitos de Software (ERS).",
+              justificativa:
+                "Correta! A Especificação de Requisitos formaliza e detalha de maneira completa todos os requisitos funcionais e não funcionais que o sistema deve atender.",
+            },
+            {
+              letra: "B",
+              texto: "Modelo Entidade-Relacionamento (MER).",
+              justificativa:
+                "Incorreta. O MER foca exclusivamente na modelagem conceitual de dados, não abrangendo todas as regras e critérios de aceitação do sistema.",
+            },
+            {
+              letra: "C",
+              texto: "Log de Auditoria de Acesso.",
+              justificativa:
+                "Incorreta. Logs registram eventos ocorridos durante a execução do software já implantado.",
+            },
+            {
+              letra: "D",
+              texto: "Termo de Garantia de Hardware.",
+              justificativa:
+                "Incorreta. Refere-se a equipamentos físicos, não à documentação técnica de requisitos de software.",
+            },
+          ],
+          correta: 0,
+        },
+
+        // =====================================================================
+        // UNIDADE CURRICULAR 3: Banco de Dados (Questões 21 a 30)
+        // =====================================================================
+        {
+          id: 21,
+          uc: "Banco de Dados",
+          assunto: "Tipos de Dados em Banco de Dados",
+          capacidadeTecnica:
+            "Selecionar tipos de dados adequados para atributos de tabelas.",
+          enunciado:
+            "Em um sistema escolar, é obrigatório armazenar o número de CPF dos responsáveis financeiros. Sabe-se que o CPF pode começar com o dígito '0' (zero à esquerda) e nunca será utilizado em cálculos matemáticos. Qual tipo de dado é o mais adequado para armazenar essa informação no banco de dados?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Inteiro (INT)",
+              justificativa:
+                "Incorreta. O tipo inteiro descarta zeros à esquerda (ex: '01234567890' viraria 1234567890) e pode estourar o limite de 32 bits.",
+            },
+            {
+              letra: "B",
+              texto: "Texto (VARCHAR / CHAR)",
+              justificativa:
+                "Correta! Tipos textuais preservam zeros à esquerda, permitem armazenar com ou sem máscara e são a boa prática para códigos identificadores que não sofrem operações aritméticas.",
+            },
+            {
+              letra: "C",
+              texto: "Booleano (BOOLEAN)",
+              justificativa:
+                "Incorreta. O tipo booleano armazena apenas verdadeiro ou falso, não sendo capaz de guardar uma sequência de dígitos.",
+            },
+            {
+              letra: "D",
+              texto: "Data (DATE)",
+              justificativa:
+                "Incorreta. O tipo DATE armazena exclusivamente datas no calendário (ano, mês, dia).",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 22,
+          uc: "Banco de Dados",
+          assunto: "SQL DDL — Relacionamento N:N",
+          capacidadeTecnica:
+            "Implementar tabelas associativas com chaves estrangeiras em SQL.",
+          enunciado:
+            "Em um sistema acadêmico, um 'Aluno' pode se matricular em vários 'Cursos', e um 'Curso' pode ter vários 'Alunos' matriculados (relacionamento N:N). Qual comando SQL cria corretamente a tabela associativa 'Matricula' vinculando as duas entidades?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "CREATE TABLE Matricula ( idAluno INT, idCurso INT, FOREIGN KEY (idAluno) REFERENCES Aluno(id), FOREIGN KEY (idCurso) REFERENCES Curso(id) );",
+              justificativa:
+                "Correta! Cria a tabela associativa contendo as chaves estrangeiras referenciando tanto a tabela Aluno quanto a tabela Curso.",
+            },
+            {
+              letra: "B",
+              texto:
+                "CREATE TABLE Matricula ( idAluno INT PRIMARY KEY, nomeCurso VARCHAR(100) );",
+              justificativa:
+                "Incorreta. Não estabelece chave estrangeira com a tabela Curso e impede que um mesmo aluno se matricule em mais de um curso.",
+            },
+            {
+              letra: "C",
+              texto: "ALTER TABLE Aluno ADD idCurso INT;",
+              justificativa:
+                "Incorreta. Adicionar apenas uma coluna 'idCurso' em Aluno limitaria cada aluno a fazer apenas um único curso (relação 1:N, e não N:N).",
+            },
+            {
+              letra: "D",
+              texto: "SELECT * FROM Aluno JOIN Curso;",
+              justificativa:
+                "Incorreta. SELECT é um comando DML de consulta, não cria tabelas no banco de dados.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 23,
+          uc: "Banco de Dados",
+          assunto: "Modelagem de Relacionamento N:N",
+          capacidadeTecnica:
+            "Mapear relacionamentos muitos-para-muitos no modelo relacional.",
+          enunciado:
+            "Na modelagem de uma clínica médica, identificou-se que um 'Médico' atende diversos 'Pacientes' e um 'Paciente' pode se consultar com diversos 'Médicos'. No modelo relacional, como essa associação entre as tabelas 'Medico' e 'Paciente' deve ser representada?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Inserindo uma coluna na tabela 'Medico' contendo uma lista separada por vírgulas com os nomes dos pacientes.",
+              justificativa:
+                "Incorreta. Armazenar listas em uma única célula viola a Primeira Forma Normal (1FN) e inviabiliza a integridade referencial.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Colocando uma chave estrangeira apenas na tabela 'Paciente' apontando para 'Medico'.",
+              justificativa:
+                "Incorreta. Isso permitiria que cada paciente tivesse apenas um único médico (1:N), contrariando a regra de negócio.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Criando uma tabela de junção (associativa) que armazena as chaves primárias de 'Medico' e 'Paciente' como chaves estrangeiras.",
+              justificativa:
+                "Correta! Todo relacionamento N:N no modelo relacional é resolvido por meio de uma tabela intermediária/associativa (ex: Consulta/Atendimento) com as FKs das duas tabelas.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Unindo todas as colunas de médicos e pacientes em uma única tabela gigante.",
+              justificativa:
+                "Incorreta. Geraria enorme redundância de dados e anomalias de inserção, atualização e exclusão.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 24,
+          uc: "Banco de Dados",
+          assunto: "Modelos de Banco de Dados",
+          capacidadeTecnica:
+            "Escolher o modelo de banco de dados adequado ao cenário.",
+          enunciado:
+            "Uma rede de pet shops precisa construir um sistema para armazenar dados altamente estruturados e inter-relacionados sobre tutores, pets, agendamentos de banho e vendas de produtos, exigindo forte integridade transacional (ACID). Qual modelo de banco de dados é o mais adequado?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Modelo Hierárquico.",
+              justificativa:
+                "Incorreta. O modelo hierárquico (em árvore rígida pai-filho) é obsoleto para sistemas comerciais complexos com múltiplos relacionamentos.",
+            },
+            {
+              letra: "B",
+              texto: "Modelo Relacional.",
+              justificativa:
+                "Correta! O modelo relacional organiza dados em tabelas com chaves primárias e estrangeiras, oferecendo integridade referencial e transações ACID ideais para gestão comercial.",
+            },
+            {
+              letra: "C",
+              texto: "Arquivos de texto plano (.txt).",
+              justificativa:
+                "Incorreta. Arquivos de texto não oferecem controle de concorrência, integridade referencial ou consultas estruturadas eficientes.",
+            },
+            {
+              letra: "D",
+              texto: "Modelo de Rede legado.",
+              justificativa:
+                "Incorreta. O modelo de rede (baseado em ponteiros físicos) caiu em desuso frente à flexibilidade e padronização SQL do modelo relacional.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 25,
+          uc: "Banco de Dados",
+          assunto: "SQL DML — INNER JOIN",
+          capacidadeTecnica:
+            "Construir e interpretar consultas SQL com junções entre tabelas.",
+          enunciado:
+            "Analise a consulta SQL abaixo, executada em um banco de dados de e-commerce. Ao executar esse comando, o que acontecerá com os registros de clientes que se cadastraram na loja mas NUNCA realizaram nenhum pedido?",
+          codigo: `SELECT C.NOME, P.DATA_PEDIDO, P.VALOR
+FROM CLIENTES C
+INNER JOIN PEDIDOS P
+ON (C.ID = P.ID_CLIENTE);`,
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Serão exibidos normalmente com os campos DATA_PEDIDO e VALOR preenchidos como NULL.",
+              justificativa:
+                "Incorreta. Esse seria o comportamento de um LEFT JOIN, e não de um INNER JOIN.",
+            },
+            {
+              letra: "B",
+              texto: "Não serão incluídos no resultado da consulta.",
+              justificativa:
+                "Correta! O INNER JOIN retorna exclusivamente os registros que possuem correspondência em ambas as tabelas segundo a condição do ON.",
+            },
+            {
+              letra: "C",
+              texto: "Serão excluídos permanentemente da tabela CLIENTES.",
+              justificativa:
+                "Incorreta. O comando SELECT apenas consulta dados; ele nunca altera ou apaga registros das tabelas.",
+            },
+            {
+              letra: "D",
+              texto: "Causarão um erro de sintaxe interrompendo a consulta.",
+              justificativa:
+                "Incorreta. A ausência de correspondência em um INNER JOIN é perfeitamente válida e apenas filtra os registros sem par.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 26,
+          uc: "Banco de Dados",
+          assunto: "Estruturação de Persistência de Dados",
+          capacidadeTecnica:
+            "Planejar o armazenamento estruturado a partir de requisitos de negócio.",
+          enunciado:
+            "Você foi contratado para desenvolver o sistema de uma locadora de veículos. Após receber o documento de requisitos descrevendo o cadastro de veículos, clientes e contratos de locação, qual etapa é essencial para garantir a persistência organizada e consultável dessas informações?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Criar um banco de dados estruturado para armazenar as informações de veículos, clientes e locações.",
+              justificativa:
+                "Correta! A modelagem e criação do banco de dados é a etapa central para persistir, relacionar e consultar os dados do negócio com segurança.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Manter todos os contratos apenas em variáveis globais na memória RAM.",
+              justificativa:
+                "Incorreta. Dados em memória RAM são voláteis e seriam perdidos assim que o sistema ou servidor fosse reiniciado.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Desenhar o logotipo da locadora antes de modelar as entidades.",
+              justificativa:
+                "Incorreta. A identidade visual não resolve a necessidade técnica de persistência de dados.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Implementar um algoritmo de ordenação complexo sem salvar os registros.",
+              justificativa:
+                "Incorreta. Sem persistência em banco de dados, não há histórico confiável para a operação da locadora.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 27,
+          uc: "Banco de Dados",
+          assunto: "Leitura de DER e Cardinalidade",
+          capacidadeTecnica:
+            "Interpretar diagramas entidade-relacionamento e suas cardinalidades.",
+          enunciado:
+            "Observe atentamente o Diagrama Entidade-Relacionamento (DER) abaixo, com as entidades Departamento, Funcionário e Projeto. Qual afirmação descreve CORRETAMENTE uma regra representada no diagrama?",
+          diagramaSvg: `<svg viewBox="0 0 640 210" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Departamento -->
+          <rect x="20" y="75" width="140" height="50" rx="4" fill="#eef2ff" stroke="#312e81" stroke-width="2"/>
+          <text x="90" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e1b4b">Departamento</text>
+
+          <!-- Linha superior para possui -->
+          <polyline points="90,75 90,35 235,35" fill="none" stroke="#334155" stroke-width="2"/>
+          <text x="74" y="64" font-size="13" font-weight="bold" fill="#4f46e5">1</text>
+
+          <!-- Losango possui -->
+          <polygon points="295,12 355,35 295,58 235,35" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <text x="295" y="39" text-anchor="middle" font-size="12" fill="#0f172a">possui</text>
+
+          <!-- Linha possui -> Funcionario -->
+          <line x1="355" y1="35" x2="475" y2="35" stroke="#334155" stroke-width="2"/>
+          <text x="455" y="27" font-size="13" font-weight="bold" fill="#4f46e5">N</text>
+
+          <!-- Funcionario -->
+          <rect x="475" y="12" width="140" height="46" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="545" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Funcionario</text>
+
+          <!-- Linha inferior para gerencia -->
+          <polyline points="90,125 90,170 235,170" fill="none" stroke="#334155" stroke-width="2"/>
+          <text x="74" y="144" font-size="13" font-weight="bold" fill="#4f46e5">1</text>
+
+          <!-- Losango gerencia -->
+          <polygon points="295,147 355,170 295,193 235,170" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <text x="295" y="174" text-anchor="middle" font-size="12" fill="#0f172a">gerencia</text>
+
+          <!-- Linha gerencia -> Projeto -->
+          <line x1="355" y1="170" x2="475" y2="170" stroke="#334155" stroke-width="2"/>
+          <text x="455" y="162" font-size="13" font-weight="bold" fill="#4f46e5">N</text>
+
+          <!-- Projeto -->
+          <rect x="475" y="147" width="140" height="46" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="545" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Projeto</text>
+        </svg>`,
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Um funcionário pode estar lotado simultaneamente em vários departamentos.",
+              justificativa:
+                "Incorreta. A cardinalidade do lado de Departamento é 1, indicando que cada funcionário pertence a apenas um departamento.",
+            },
+            {
+              letra: "B",
+              texto: "Um departamento pode gerenciar vários projetos.",
+              justificativa:
+                "Correta! A relação Departamento (1) — gerencia — (N) Projeto indica que um único departamento pode gerenciar N (vários) projetos.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Um departamento pode possuir apenas um único funcionário.",
+              justificativa:
+                "Incorreta. A cardinalidade do lado de Funcionario é N, indicando que um departamento possui vários funcionários.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Um projeto pode ser gerenciado por vários departamentos ao mesmo tempo.",
+              justificativa:
+                "Incorreta. Como o lado de Departamento possui cardinalidade 1, cada projeto é gerenciado por apenas um departamento.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 28,
+          uc: "Banco de Dados",
+          assunto: "SQL DDL — Tabela com Chave Estrangeira (1:N)",
+          capacidadeTecnica:
+            "Escrever comandos DDL para criação de tabelas com integridade referencial.",
+          enunciado:
+            "Em um sistema odontológico, você precisa criar a tabela 'Consulta' com os seguintes atributos: identificador único (chave primária), data da consulta, valor monetário, status textual e a referência ao paciente (chave estrangeira para Paciente.id). Qual comando SQL está sintaticamente e semanticamente correto?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "CREATE TABLE Consulta ( consulta_id INT PRIMARY KEY, data_consulta DATE, valor DECIMAL(10,2), status VARCHAR(20), paciente_id INT, FOREIGN KEY (paciente_id) REFERENCES Paciente(id) );",
+              justificativa:
+                "Correta! Define chave primária, tipos adequados (DATE, DECIMAL para dinheiro, VARCHAR para status) e a constraint FOREIGN KEY referenciando Paciente(id).",
+            },
+            {
+              letra: "B",
+              texto:
+                "CREATE TABLE Consulta ( consulta_id INT, data_consulta INT, valor BOOLEAN, status DATE, paciente_id INT );",
+              justificativa:
+                "Incorreta. Não define PRIMARY KEY nem FOREIGN KEY, e usa tipos de dados completamente inadequados (valor como BOOLEAN, status como DATE).",
+            },
+            {
+              letra: "C",
+              texto:
+                "INSERT TABLE Consulta ( consulta_id PRIMARY KEY, paciente_id REFERENCES Paciente );",
+              justificativa:
+                "Incorreta. O comando para criar tabelas é CREATE TABLE, e não INSERT TABLE, além de omitir os tipos de dados das colunas.",
+            },
+            {
+              letra: "D",
+              texto:
+                "CREATE TABLE Consulta ( consulta_id INT PRIMARY KEY, data_consulta DATE, valor DECIMAL(10,2), status VARCHAR(20), FOREIGN KEY (consulta_id) REFERENCES Paciente(id) );",
+              justificativa:
+                "Incorreta. Define incorretamente a própria chave primária 'consulta_id' como chave estrangeira de Paciente, em vez de usar uma coluna dedicada 'paciente_id'.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 29,
+          uc: "Banco de Dados",
+          assunto: "Modelo Lógico para Modelo Físico",
+          capacidadeTecnica:
+            "Aplicar regras de integridade na implementação física de bancos de dados.",
+          enunciado:
+            "Após concluir o modelo lógico de um banco de dados relacional para uma biblioteca, a equipe inicia a implementação física no SGBD. Para garantir que não existam registros órfãos (como um empréstimo apontando para um usuário inexistente), qual elemento é uma preocupação central nessa transição?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Desenhar novamente o diagrama de casos de uso.",
+              justificativa:
+                "Incorreta. Casos de uso pertencem à modelagem comportamental de requisitos, não à implementação física do banco.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Aplicar Regras de Integridade Referencial (chaves estrangeiras e restrições).",
+              justificativa:
+                "Correta! A integridade referencial garante que toda chave estrangeira corresponda a uma chave primária válida, impedindo registros órfãos no banco físico.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Remover todas as chaves primárias para economizar espaço em disco.",
+              justificativa:
+                "Incorreta. Remover chaves primárias destrói a unicidade dos registros e impede relacionamentos confiáveis.",
+            },
+            {
+              letra: "D",
+              texto: "Substituir todas as tabelas por arquivos JSON soltos.",
+              justificativa:
+                "Incorreta. Isso abandonaria o modelo relacional planejado e perderia as garantias nativas de integridade do SGBD.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 30,
+          uc: "Banco de Dados",
+          assunto: "Normalização e Dependência Funcional",
+          capacidadeTecnica:
+            "Otimizar esquemas relacionais eliminando redundâncias e anomalias.",
+          enunciado:
+            "Em uma tabela 'ItemPedido' cuja chave primária composta é (id_pedido, id_produto), o analista percebeu que o atributo 'nome_produto' depende apenas de 'id_produto', e não da chave composta inteira, gerando redundância. Qual tipo de dependência funcional está ocorrendo e deve ser eliminada para atingir a 2ª Forma Normal (2FN)?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Dependência funcional total.",
+              justificativa:
+                "Incorreta. A dependência funcional total é justamente o objetivo desejado na 2FN (quando o atributo depende de toda a chave composta).",
+            },
+            {
+              letra: "B",
+              texto: "Dependência funcional parcial.",
+              justificativa:
+                "Correta! Ocorre dependência funcional parcial quando um atributo não-chave depende apenas de parte de uma chave primária composta. Eliminá-la é a regra da 2FN.",
+            },
+            {
+              letra: "C",
+              texto: "Dependência funcional transitiva.",
+              justificativa:
+                "Incorreta. A dependência transitiva ocorre quando um atributo não-chave depende de outro atributo não-chave (tratada na 3ª Forma Normal).",
+            },
+            {
+              letra: "D",
+              texto: "Dependência multivalorada.",
+              justificativa:
+                "Incorreta. A dependência multivalorada refere-se à 4ª Forma Normal (4FN), envolvendo conjuntos independentes de valores.",
+            },
+          ],
+          correta: 1,
+        },
+
+        // =====================================================================
+        // UNIDADE CURRICULAR 4: Desenvolvimento de Sistemas I (Questões 31 a 40)
+        // =====================================================================
+        {
+          id: 31,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Boas Práticas de Codificação (Indentação)",
+          capacidadeTecnica:
+            "Escrever código limpo, legível e de fácil manutenção.",
+          enunciado:
+            "Uma equipe de desenvolvimento está definindo seu guia de estilo de código para garantir que estruturas aninhadas (como blocos 'if', 'for' e funções) sejam facilmente compreendidas por qualquer programador. Para isso, adotaram o uso padronizado de espaços/tabulações no início de cada linha. Qual prática de codificação está sendo aplicada?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Ofuscação de código-fonte.",
+              justificativa:
+                "Incorreta. Ofuscação tem o objetivo oposto: tornar o código propositalmente difícil de ler para humanos.",
+            },
+            {
+              letra: "B",
+              texto: "Minificação de arquivos.",
+              justificativa:
+                "Incorreta. Minificação remove espaços e quebras de linha para reduzir tamanho em produção, prejudicando a leitura humana.",
+            },
+            {
+              letra: "C",
+              texto: "Aplicação de padrões de indentação consistentes.",
+              justificativa:
+                "Correta! A indentação consistente evidencia visualmente a hierarquia e o escopo dos blocos de código, elevando a legibilidade e facilitando a manutenção.",
+            },
+            {
+              letra: "D",
+              texto: "Duplicação de variáveis globais.",
+              justificativa:
+                "Incorreta. Duplicar variáveis globais é uma má prática que gera conflitos e bugs, sem relação com formatação visual.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 32,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Controle de Versão (Git)",
+          capacidadeTecnica:
+            "Utilizar sistemas de versionamento no fluxo de desenvolvimento.",
+          enunciado:
+            "Um desenvolvedor finalizou a implementação de uma nova tela, adicionou os arquivos modificados à área de preparação (staging) com 'git add .' e agora executará o comando 'git commit -m \"Adiciona tela de login\"'. Qual é a função desse comando?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Salvar/registrar um snapshot das alterações preparadas no histórico do repositório local.",
+              justificativa:
+                "Correta! O comando COMMIT grava de forma permanente no histórico local as alterações que estavam na área de staging, acompanhadas de uma mensagem descritiva.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Criar automaticamente uma nova branch (ramificação) no projeto.",
+              justificativa:
+                "Incorreta. Para criar ramificações utilizam-se comandos como 'git branch' ou 'git checkout -b'.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Baixar as alterações mais recentes de um repositório remoto.",
+              justificativa:
+                "Incorreta. Baixar alterações do repositório remoto é função de 'git pull' ou 'git fetch'.",
+            },
+            {
+              letra: "D",
+              texto: "Apagar definitivamente o repositório local.",
+              justificativa:
+                "Incorreta. O commit registra histórico e nunca exclui o repositório.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 33,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Refatoração e Bad Smells",
+          capacidadeTecnica:
+            "Identificar maus cheiros de código que comprometem a manutenibilidade.",
+          enunciado:
+            "Durante uma revisão de código, identificou-se que a classe 'GerenciadorSistema' possui mais de 2.000 linhas e concentra responsabilidades completamente distintas: autenticação de usuários, cálculo de impostos, envio de e-mails e geração de gráficos. Qual 'bad smell' caracteriza esse problema?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Classe Grande (Large Class).",
+              justificativa:
+                "Correta! Uma 'Classe Grande' tenta fazer trabalho demais, violando o Princípio da Responsabilidade Única e dificultando testes e manutenção.",
+            },
+            {
+              letra: "B",
+              texto: "Código Morto (Dead Code).",
+              justificativa:
+                "Incorreta. Código morto refere-se a trechos que nunca são executados ou chamados no programa.",
+            },
+            {
+              letra: "C",
+              texto: "Classe Preguiçosa (Lazy Class).",
+              justificativa:
+                "Incorreta. Classe preguiçosa é o extremo oposto: uma classe que faz quase nada e não justifica sua existência.",
+            },
+            {
+              letra: "D",
+              texto: "Comentário Excessivo.",
+              justificativa:
+                "Incorreta. O problema descrito é o acúmulo exagerado de responsabilidades e tamanho da classe, não a quantidade de comentários.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 34,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Paradigma Orientado a Objetos",
+          capacidadeTecnica:
+            "Selecionar paradigmas e linguagens adequados ao domínio da aplicação.",
+          enunciado:
+            "Uma instituição financeira precisa desenvolver um sistema corporativo modular para gerenciar Contas, Clientes, Empréstimos e Transações, priorizando reuso de código, encapsulamento e facilidade de evolução pela equipe. Qual abordagem é a mais indicada?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Codificar todo o sistema em Assembly para obter controle direto dos registradores da CPU.",
+              justificativa:
+                "Incorreta. Assembly é uma linguagem de baixo nível inadequada para sistemas corporativos complexos devido à baixa produtividade e difícil manutenção.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Utilizar uma linguagem Orientada a Objetos (como Java ou C#) estruturando classes para representar entidades e operações.",
+              justificativa:
+                "Correta! A Orientação a Objetos permite modelar o domínio bancário em classes coesas (Conta, Cliente, Transacao) com encapsulamento, herança e alta manutenibilidade.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Escrever toda a aplicação em um único arquivo procedural sem funções.",
+              justificativa:
+                "Incorreta. Um único arquivo monolítico sem modularização torna a manutenção e o trabalho em equipe inviáveis.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Utilizar exclusivamente planilhas eletrônicas com macros manuais.",
+              justificativa:
+                "Incorreta. Planilhas não oferecem a segurança, concorrência e escalabilidade exigidas por um sistema bancário.",
+            },
+          ],
+          correta: 1,
+        },
+        {
+          id: 35,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Liderança e Trabalho em Equipe",
+          capacidadeTecnica:
+            "Aplicar competências socioemocionais na gestão de equipes de TI.",
+          enunciado:
+            "Um líder técnico assumiu a condução de uma equipe formada por desenvolvedores juniores em um projeto com prazo desafiador. Para manter a equipe motivada e produtiva, diversas qualidades de liderança são essenciais. Qual das atitudes abaixo NÃO condiz com uma liderança eficaz?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Comunicar-se com clareza e oferecer feedback construtivo.",
+              justificativa:
+                "Incorreta. Comunicação clara e feedback são pilares fundamentais de uma boa liderança técnica.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Reconhecer publicamente o mérito e as entregas da equipe.",
+              justificativa:
+                "Incorreta. Valorizar as conquistas do time fortalece o engajamento e a confiança.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Agir de forma egocêntrica, centralizando decisões e ignorando as contribuições do time.",
+              justificativa:
+                "Correta! O egocentrismo e o autoritarismo desmotivam a equipe, bloqueiam o aprendizado dos juniores e prejudicam a qualidade das entregas.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Reconhecer os próprios limites e incentivar a colaboração.",
+              justificativa:
+                "Incorreta. Humildade para reconhecer limites e estimular a colaboração é uma marca de liderança madura.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 36,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Metodologias Ágeis (Scrum)",
+          capacidadeTecnica:
+            "Compreender papéis, eventos e artefatos de metodologias ágeis.",
+          enunciado:
+            "No framework ágil Scrum, o desenvolvimento de um produto de software é organizado em ciclos curtos, iterativos e de duração fixa (geralmente de 1 a 4 semanas), ao final dos quais um incremento utilizável é entregue. Como são chamados esses ciclos?",
+          alternativas: [
+            {
+              letra: "A",
+              texto: "Sprint.",
+              justificativa:
+                "Correta! A Sprint é o coração do Scrum: um ciclo time-boxed (duração fixa) onde o time planeja, desenvolve, testa e revisa um incremento do produto.",
+            },
+            {
+              letra: "B",
+              texto: "Product Backlog.",
+              justificativa:
+                "Incorreta. O Product Backlog é o artefato que contém a lista priorizada de tudo o que é necessário no produto.",
+            },
+            {
+              letra: "C",
+              texto: "Product Owner.",
+              justificativa:
+                "Incorreta. O Product Owner (PO) é um papel/responsabilidade voltado à maximização do valor do produto, não um ciclo de tempo.",
+            },
+            {
+              letra: "D",
+              texto: "Cascata (Waterfall).",
+              justificativa:
+                "Incorreta. Cascata é um modelo tradicional sequencial, oposto à abordagem iterativa do Scrum.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 37,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Validação, Testes e Implantação",
+          capacidadeTecnica:
+            "Conduzir etapas de testes e implantação segura de sistemas.",
+          enunciado:
+            "Uma fintech criou um protótipo funcional de um sistema de aprovação automática de crédito com diferentes faixas de valores (automática, gerencial e diretoria). Qual sequência de atividades garante uma implantação segura da versão final?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Publicar o protótipo diretamente em produção e corrigir erros conforme os clientes reclamarem.",
+              justificativa:
+                "Incorreta. Implantar sem validação e testes em um sistema financeiro expõe a empresa a prejuízos e falhas críticas.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Ignorar os testes de integração e aprovar o sistema apenas com a opinião do programador.",
+              justificativa:
+                "Incorreta. A ausência de testes de integração e validação de negócio aumenta drasticamente o risco de falhas.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Validar as regras de negócio com os stakeholders, executar testes de integração e implantar em ambiente controlado (homologação) antes de ir para produção.",
+              justificativa:
+                "Correta! Garante que as faixas de aprovação reflitam o negócio, que os módulos funcionem juntos e que o deploy seja validado antes de atingir clientes reais.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Escrever apenas a documentação técnica e pular a fase de testes.",
+              justificativa:
+                "Incorreta. Documentação não substitui a verificação prática do funcionamento do software por meio de testes.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 38,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "POO — Classes, Construtores e Métodos",
+          capacidadeTecnica:
+            "Implementar classes encapsulando atributos e comportamentos.",
+          enunciado:
+            "Um desenvolvedor precisa modelar a classe 'Ingresso' contendo os atributos codigo, evento e valor. A classe deve possuir um construtor para inicializar os atributos e um método 'aplicarDesconto(percentual)' encapsulado na própria classe, garantindo que o novo valor nunca fique negativo. Qual pseudocódigo atende corretamente aos princípios da POO?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "CLASSE Ingresso | VAR codigo, evento, valor | CONSTRUTOR(c, e, v) { ESTE.codigo=c; ESTE.evento=e; ESTE.valor=v } | PROCEDIMENTO aplicarDesconto(p) { novo = ESTE.valor - (ESTE.valor * p/100); SE novo >= 0 ENTAO ESTE.valor = novo FIMSE } | FIMCLASSE",
+              justificativa:
+                "Correta! Encapsula atributos, construtor e a lógica de negócio do desconto dentro da própria classe Ingresso, validando que o valor final não seja negativo.",
+            },
+            {
+              letra: "B",
+              texto:
+                "FUNCAO criarIngresso(c, e, v) { ... } | PROCEDIMENTO aplicarDesconto(ingresso, p) { ... }",
+              justificativa:
+                "Incorreta. Essa estrutura utiliza funções soltas (paradigma procedural), sem definir uma classe que encapsule dados e comportamentos.",
+            },
+            {
+              letra: "C",
+              texto: "CLASSE Ingresso | VAR codigo, evento, valor | FIMCLASSE",
+              justificativa:
+                "Incorreta. A classe contém apenas atributos, omitindo o construtor e o método de negócio solicitado.",
+            },
+            {
+              letra: "D",
+              texto:
+                "CLASSE Ingresso | VAR valor | CONSTRUTOR(v) { valor = valor - (valor * p) } | FIMCLASSE",
+              justificativa:
+                "Incorreta. Usa uma variável 'p' não declarada no construtor, não possui os demais atributos nem o método específico aplicarDesconto.",
+            },
+          ],
+          correta: 0,
+        },
+        {
+          id: 39,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "POO — Encapsulamento e Regras de Negócio",
+          capacidadeTecnica:
+            "Proteger o estado interno de objetos com modificadores de acesso.",
+          enunciado:
+            "Em um sistema de almoxarifado, módulos externos alteravam diretamente o atributo 'quantidade' da classe 'EstoqueProduto', causando saldos negativos inválidos. Qual definição em pseudocódigo aplica corretamente o encapsulamento para proteger as regras de negócio?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "CLASSE EstoqueProduto | PUBLICO quantidade | PROCEDIMENTO setQuantidade(q) { quantidade = q } | FIMCLASSE",
+              justificativa:
+                "Incorreta. Mantém o atributo público e um setter sem validação, permitindo que qualquer módulo continue inserindo valores negativos.",
+            },
+            {
+              letra: "B",
+              texto:
+                "CLASSE EstoqueProduto | PRIVADO quantidade | PROCEDIMENTO setQuantidade(q) { quantidade = q } | FIMCLASSE",
+              justificativa:
+                "Incorreta. Embora o atributo seja privado, o método setQuantidade permite sobrescrever o valor diretamente sem validar nenhuma regra de negócio.",
+            },
+            {
+              letra: "C",
+              texto:
+                "CLASSE EstoqueProduto | PRIVADO quantidade | PROCEDIMENTO adicionar(qtd) { validar qtd > 0; quantidade = quantidade + qtd } | PROCEDIMENTO retirar(qtd) { validar qtd > 0 E qtd <= quantidade; quantidade = quantidade - qtd } | FIMCLASSE",
+              justificativa:
+                "Correta! Oculta o atributo com modificador PRIVADO e expõe apenas operações de domínio (adicionar/retirar) que validam rigorosamente as regras de negócio.",
+            },
+            {
+              letra: "D",
+              texto:
+                "CLASSE EstoqueProduto | PRIVADO quantidade | PROCEDIMENTO retirar(qtd) { quantidade = quantidade - qtd } | FIMCLASSE",
+              justificativa:
+                "Incorreta. Não valida se há estoque suficiente antes de subtrair, mantendo o risco de saldo negativo.",
+            },
+          ],
+          correta: 2,
+        },
+        {
+          id: 40,
+          uc: "Desenvolvimento de Sistemas I",
+          assunto: "Planejamento de Codificação Ágil",
+          capacidadeTecnica:
+            "Planejar ciclos de codificação alinhados a práticas ágeis.",
+          enunciado:
+            "Uma healthtech está desenvolvendo um aplicativo de telemedicina cujos requisitos evoluem rapidamente conforme o feedback de médicos e pacientes. Qual planejamento de codificação está alinhado à metodologia ágil?",
+          alternativas: [
+            {
+              letra: "A",
+              texto:
+                "Codificar todas as funcionalidades de uma só vez e testar apenas na semana anterior ao lançamento final.",
+              justificativa:
+                "Incorreta. Deixar testes e validação apenas para o final concentra riscos e contraria os princípios ágeis.",
+            },
+            {
+              letra: "B",
+              texto:
+                "Criar um cronograma rígido de 12 meses proibindo qualquer alteração de requisitos após a aprovação inicial.",
+              justificativa:
+                "Incorreta. A abordagem ágil valoriza responder a mudanças em vez de seguir um plano rígido e imutável.",
+            },
+            {
+              letra: "C",
+              texto:
+                "Escrever centenas de páginas de documentação detalhada antes de produzir qualquer linha de código funcional.",
+              justificativa:
+                "Incorreta. O Manifesto Ágil prioriza software em funcionamento mais que documentação abrangente.",
+            },
+            {
+              letra: "D",
+              texto:
+                "Dividir o desenvolvimento em sprints curtas, realizar entregas incrementais e promover reuniões frequentes de revisão com o cliente.",
+              justificativa:
+                "Correta! Sprints curtas, entregas incrementais e colaboração contínua com o cliente permitem adaptação rápida e validação constante de valor.",
+            },
+          ],
+          correta: 3,
+        },
+      ];
+
+      // =========================================================================
+      // CONSTANTES E ESTADO DA APLICAÇÃO
+      // =========================================================================
+      const TOTAL_TIME_SECONDS = 2 * 60 * 60; // 2 horas (7200 segundos)
+      const STORAGE_KEY = "saep_simulado_tds_v1";
+      const UCS = [
+        "Lógica de Programação II",
+        "Modelagem de Sistemas",
+        "Banco de Dados",
+        "Desenvolvimento de Sistemas I",
+      ];
+
+      let state = {
+        studentName: "",
+        currentIndex: 0,
+        selectedTemp: null, // alternativa selecionada antes de confirmar
+        answers: {}, // { [questionId]: chosenOptionIndex }
+        timeLeft: TOTAL_TIME_SECONDS,
+        startedAt: null,
+        finished: false,
+        reviewMode: false,
+        ucFilter: "ALL",
+      };
+
+      let timerInterval = null;
+      let ucChartInstance = null;
+      let modalConfirmCallback = null;
+
+      // =========================================================================
+      // UTILITÁRIOS
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+
+      function formatTime(seconds) {
+        const s = Math.max(0, Math.floor(seconds));
+        const h = String(Math.floor(s / 3600)).padStart(2, "0");
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const sec = String(s % 60).padStart(2, "0");
+        return `${h}:${m}:${sec}`;
+      }
+
+      function safePercent(part, total) {
+        if (!total || total === 0) return 0;
+        return Math.round((part / total) * 100);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn("Não foi possível salvar no localStorage:", e);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearState() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // MODAL CUSTOMIZADO
+      // =========================================================================
+      function openModal({
+        title,
+        message,
+        confirmText = "Confirmar",
+        confirmClass = "bg-indigo-600 hover:bg-indigo-700",
+        onConfirm,
+      }) {
+        $("modal-title").textContent = title;
+        $("modal-message").innerHTML = message;
+        const btnConfirm = $("modal-confirm");
+        btnConfirm.textContent = confirmText;
+        btnConfirm.className = `px-5 py-2 rounded-xl text-white text-sm font-semibold cursor-pointer ${confirmClass}`;
+        modalConfirmCallback = onConfirm;
+        $("modal-overlay").classList.remove("hidden");
+      }
+
+      function closeModal() {
+        $("modal-overlay").classList.add("hidden");
+        modalConfirmCallback = null;
+      }
+
+      $("modal-cancel").addEventListener("click", closeModal);
+      $("modal-confirm").addEventListener("click", () => {
+        const cb = modalConfirmCallback;
+        closeModal();
+        if (typeof cb === "function") cb();
+      });
+
+      // =========================================================================
+      // NAVEGAÇÃO ENTRE TELAS
+      // =========================================================================
+      function showScreen(screenId) {
+        ["screen-start", "screen-exam", "screen-report"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== screenId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // =========================================================================
+      // CRONÔMETRO
+      // =========================================================================
+      function startTimer() {
+        stopTimer();
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if (state.finished) {
+            stopTimer();
+            return;
+          }
+          state.timeLeft -= 1;
+          updateTimerUI();
+          if (state.timeLeft % 5 === 0) saveState();
+
+          if (state.timeLeft <= 0) {
+            stopTimer();
+            finishExam(true);
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        const display = $("timer-display");
+        const badge = $("timer-badge");
+        display.textContent = formatTime(state.timeLeft);
+
+        if (state.timeLeft <= 900 && !state.finished) {
+          // Menos de 15 minutos
+          badge.classList.remove(
+            "bg-slate-800",
+            "border-slate-700",
+            "text-white",
+          );
+          badge.classList.add(
+            "bg-amber-500/20",
+            "border-amber-400",
+            "text-amber-300",
+            "pulse-warning",
+          );
+        } else {
+          badge.classList.remove(
+            "bg-amber-500/20",
+            "border-amber-400",
+            "text-amber-300",
+            "pulse-warning",
+          );
+          badge.classList.add("bg-slate-800", "border-slate-700", "text-white");
+        }
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO DA QUESTÃO E DO MAPA
+      // =========================================================================
+      function renderExam() {
+        const q = QUESTIONS[state.currentIndex];
+        const answeredIndex = state.answers[q.id];
+        const isAnswered = answeredIndex !== undefined;
+
+        // Modo revisão vs andamento
+        $("exam-mode-label").textContent = state.reviewMode
+          ? "Modo Revisão (Justificativas liberadas)"
+          : state.studentName
+            ? `Estudante: ${state.studentName}`
+            : "Simulado em andamento";
+        $("btn-back-report").classList.toggle("hidden", !state.reviewMode);
+        $("btn-open-finish-modal").classList.toggle("hidden", state.reviewMode);
+
+        // Metadados
+        $("q-number-badge").textContent =
+          `Questão ${q.id} de ${QUESTIONS.length}`;
+        $("q-uc-badge").textContent = q.uc;
+        $("q-assunto-badge").textContent = q.assunto;
+        $("q-capacidade-text").textContent = q.capacidadeTecnica;
+
+        // Enunciado (suporta quebras de linha)
+        $("q-enunciado").innerHTML = q.enunciado
+          .split("\n")
+          .map((line) => `<p>${line}</p>`)
+          .join("");
+
+        // Código
+        if (q.codigo) {
+          $("q-code").textContent = q.codigo;
+          $("q-code-wrapper").classList.remove("hidden");
+        } else {
+          $("q-code-wrapper").classList.add("hidden");
+        }
+
+        // Diagrama SVG
+        if (q.diagramaSvg) {
+          $("q-svg").innerHTML = q.diagramaSvg;
+          $("q-svg-wrapper").classList.remove("hidden");
+        } else {
+          $("q-svg-wrapper").classList.add("hidden");
+        }
+
+        // Alternativas
+        const optionsContainer = $("q-options");
+        optionsContainer.innerHTML = "";
+
+        q.alternativas.forEach((alt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+
+          let classes =
+            "w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ";
+          let badgeClasses =
+            "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ";
+
+          if (isAnswered || state.reviewMode) {
+            btn.disabled = true;
+            if (idx === q.correta) {
+              classes += "bg-emerald-50 border-emerald-500 text-emerald-950";
+              badgeClasses += "bg-emerald-600 text-white";
+            } else if (idx === answeredIndex && idx !== q.correta) {
+              classes += "bg-rose-50 border-rose-500 text-rose-950";
+              badgeClasses += "bg-rose-600 text-white";
+            } else {
+              classes +=
+                "bg-slate-50 border-slate-200 text-slate-500 opacity-80";
+              badgeClasses += "bg-slate-200 text-slate-600";
+            }
+          } else {
+            btn.classList.add("cursor-pointer");
+            if (state.selectedTemp === idx) {
+              classes +=
+                "bg-indigo-50 border-indigo-600 text-indigo-950 shadow-xs";
+              badgeClasses += "bg-indigo-600 text-white";
+            } else {
+              classes +=
+                "bg-white hover:bg-slate-50 border-slate-200 hover:border-indigo-300 text-slate-800";
+              badgeClasses += "bg-slate-100 text-slate-700";
+            }
+            btn.addEventListener("click", () => {
+              state.selectedTemp = idx;
+              renderExam();
+            });
+          }
+
+          btn.className = classes;
+          btn.innerHTML = `
+          <span class="${badgeClasses}">${alt.letra}</span>
+          <span class="text-sm leading-relaxed flex-1 font-medium">${alt.texto}</span>
+          ${(isAnswered || state.reviewMode) && idx === q.correta ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>' : ""}
+          ${(isAnswered || state.reviewMode) && idx === answeredIndex && idx !== q.correta ? '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg mt-0.5"></i>' : ""}
+        `;
+          optionsContainer.appendChild(btn);
+        });
+
+        // Barra de confirmação
+        const actionBar = $("q-action-bar");
+        const btnConfirm = $("btn-confirm-answer");
+        if (isAnswered || state.reviewMode) {
+          actionBar.classList.add("hidden");
+        } else {
+          actionBar.classList.remove("hidden");
+          btnConfirm.disabled = state.selectedTemp === null;
+        }
+
+        // Painel de Feedback e Justificativas
+        const feedbackPanel = $("q-feedback-panel");
+        if (isAnswered || state.reviewMode) {
+          feedbackPanel.classList.remove("hidden");
+          const banner = $("q-feedback-banner");
+
+          if (!isAnswered && state.reviewMode) {
+            banner.className =
+              "p-4 rounded-xl border bg-amber-50 border-amber-300 text-amber-900 flex items-center gap-3";
+            banner.innerHTML = `
+            <i class="fa-solid fa-circle-info text-amber-600 text-xl"></i>
+            <div>
+              <p class="font-bold text-sm">Questão deixada em branco</p>
+              <p class="text-xs">A alternativa correta é a letra <strong>${q.alternativas[q.correta].letra}</strong>. Estude as justificativas abaixo.</p>
+            </div>
+          `;
+          } else if (answeredIndex === q.correta) {
+            banner.className =
+              "p-4 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex items-center gap-3";
+            banner.innerHTML = `
+            <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+            <div>
+              <p class="font-bold text-sm">Excelente! Você acertou esta questão.</p>
+              <p class="text-xs">Você escolheu a alternativa <strong>${q.alternativas[answeredIndex].letra}</strong>. Revise também por que as demais estão incorretas.</p>
+            </div>
+          `;
+          } else {
+            banner.className =
+              "p-4 rounded-xl border bg-rose-50 border-rose-300 text-rose-900 flex items-center gap-3";
+            banner.innerHTML = `
+            <i class="fa-solid fa-circle-xmark text-rose-600 text-xl"></i>
+            <div>
+              <p class="font-bold text-sm">Você marcou a alternativa ${q.alternativas[answeredIndex].letra}, mas a correta é a ${q.alternativas[q.correta].letra}.</p>
+              <p class="text-xs">Leia atentamente a justificativa abaixo para reforçar o conceito.</p>
+            </div>
+          `;
+          }
+
+          // Lista com TODAS as 4 justificativas
+          const justList = $("q-justifications-list");
+          justList.innerHTML = "";
+          q.alternativas.forEach((alt, idx) => {
+            const isCorrectAlt = idx === q.correta;
+            const isUserChoice = idx === answeredIndex;
+            const card = document.createElement("div");
+            card.className = `p-3.5 rounded-xl border text-xs leading-relaxed ${
+              isCorrectAlt
+                ? "bg-emerald-50/80 border-emerald-200 text-emerald-950"
+                : isUserChoice
+                  ? "bg-rose-50/80 border-rose-200 text-rose-950"
+                  : "bg-slate-50 border-slate-200 text-slate-700"
+            }`;
+
+            const tag = isCorrectAlt
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] uppercase">Correta</span>'
+              : isUserChoice
+                ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] uppercase">Sua Escolha</span>'
+                : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold text-[10px] uppercase">Incorreta</span>';
+
+            card.innerHTML = `
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-bold text-sm">Alternativa ${alt.letra}</span>
+              ${tag}
+            </div>
+            <p>${alt.justificativa}</p>
+          `;
+            justList.appendChild(card);
+          });
+        } else {
+          feedbackPanel.classList.add("hidden");
+        }
+
+        // Botões anterior / próxima
+        $("btn-prev-question").disabled = state.currentIndex === 0;
+        $("btn-next-question").disabled =
+          state.currentIndex === QUESTIONS.length - 1;
+
+        updateProgressAndMap();
+      }
+
+      function updateProgressAndMap() {
+        const answeredCount = Object.keys(state.answers).length;
+        const pct = safePercent(answeredCount, QUESTIONS.length);
+
+        $("header-progress-text").textContent =
+          `${answeredCount} / ${QUESTIONS.length} respondidas`;
+        $("header-progress-bar").style.width = `${pct}%`;
+        $("header-progress-text-mobile").textContent =
+          `${answeredCount} / ${QUESTIONS.length} respondidas`;
+        $("header-progress-bar-mobile").style.width = `${pct}%`;
+        $("map-stats-mini").textContent =
+          `${answeredCount}/${QUESTIONS.length}`;
+
+        const grid = $("question-map-grid");
+        grid.innerHTML = "";
+
+        QUESTIONS.forEach((q, idx) => {
+          if (state.ucFilter !== "ALL" && q.uc !== state.ucFilter) return;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = q.id;
+
+          const ans = state.answers[q.id];
+          const isCurrent = idx === state.currentIndex;
+
+          let cls =
+            "h-10 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ";
+          if (ans !== undefined) {
+            if (ans === q.correta) {
+              cls += "bg-emerald-500 hover:bg-emerald-600 text-white ";
+            } else {
+              cls += "bg-rose-500 hover:bg-rose-600 text-white ";
+            }
+          } else {
+            cls +=
+              "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 ";
+          }
+
+          if (isCurrent) {
+            cls += "ring-2 ring-offset-2 ring-indigo-600 ";
+          }
+
+          btn.className = cls;
+          btn.title = `Questão ${q.id} — ${q.uc}`;
+          btn.addEventListener("click", () => {
+            state.currentIndex = idx;
+            state.selectedTemp = null;
+            saveState();
+            renderExam();
+          });
+
+          grid.appendChild(btn);
+        });
+      }
+
+      // =========================================================================
+      // FINALIZAÇÃO E RELATÓRIO ANALÍTICO
+      // =========================================================================
+      function finishExam(byTimeout = false) {
+        stopTimer();
+        state.finished = true;
+        state.reviewMode = false;
+        saveState();
+        renderReport(byTimeout);
+        showScreen("screen-report");
+      }
+
+      function aggregateBy(field) {
+        const map = {};
+        QUESTIONS.forEach((q) => {
+          const key = q[field];
+          if (!map[key])
+            map[key] = { name: key, correct: 0, wrong: 0, blank: 0, total: 0 };
+          map[key].total += 1;
+          const ans = state.answers[q.id];
+          if (ans === undefined) map[key].blank += 1;
+          else if (ans === q.correta) map[key].correct += 1;
+          else map[key].wrong += 1;
+        });
+        return Object.values(map).map((item) => ({
+          ...item,
+          percent: safePercent(item.correct, item.total),
+        }));
+      }
+
+      function renderProgressRows(containerId, items) {
+        const container = $(containerId);
+        container.innerHTML = "";
+
+        items.forEach((item) => {
+          const barColor =
+            item.percent >= 70
+              ? "bg-emerald-500"
+              : item.percent >= 50
+                ? "bg-amber-500"
+                : "bg-rose-500";
+
+          const row = document.createElement("div");
+          row.className =
+            "p-3.5 rounded-xl bg-slate-50 border border-slate-200/80";
+          row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">${item.name}</span>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="text-emerald-700 font-medium">${item.correct} acerto(s)</span>
+              <span class="text-rose-700 font-medium">${item.wrong} erro(s)</span>
+              ${item.blank > 0 ? `<span class="text-slate-500">${item.blank} em branco</span>` : ""}
+              <span class="font-bold text-slate-900 w-10 text-right">${item.percent}%</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${item.percent}%"></div>
+          </div>
+        `;
+          container.appendChild(row);
+        });
+      }
+
+      function renderReport(byTimeout = false) {
+        let correct = 0,
+          wrong = 0,
+          blank = 0;
+        QUESTIONS.forEach((q) => {
+          const ans = state.answers[q.id];
+          if (ans === undefined) blank++;
+          else if (ans === q.correta) correct++;
+          else wrong++;
+        });
+
+        const totalPct = safePercent(correct, QUESTIONS.length);
+        const timeUsed = TOTAL_TIME_SECONDS - state.timeLeft;
+        const nowStr = new Date().toLocaleString("pt-BR");
+
+        $("report-student-meta").textContent =
+          `${state.studentName ? `Estudante: ${state.studentName} • ` : ""}Finalizado em ${nowStr}${byTimeout ? " (Tempo esgotado)" : ""}`;
+
+        // KPIs
+        $("kpi-percent").textContent = `${totalPct}%`;
+        $("kpi-percent-bar").style.width = `${totalPct}%`;
+        $("kpi-correct").textContent = correct;
+        $("kpi-wrong").textContent = wrong;
+        $("kpi-blank").textContent = blank;
+        $("kpi-time").textContent = formatTime(timeUsed);
+
+        // Classificação
+        const badge = $("kpi-badge");
+        const msg = $("kpi-message");
+        if (totalPct >= 85) {
+          badge.className =
+            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800";
+          badge.innerHTML = '<i class="fa-solid fa-award"></i> Excelente';
+          msg.textContent = "Ótimo domínio dos conteúdos da matriz SAEP!";
+        } else if (totalPct >= 70) {
+          badge.className =
+            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-indigo-100 text-indigo-800";
+          badge.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> Bom';
+          msg.textContent =
+            "Bom desempenho! Revise os pontos de atenção para gabaritar.";
+        } else if (totalPct >= 50) {
+          badge.className =
+            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-800";
+          badge.innerHTML =
+            '<i class="fa-solid fa-seedling"></i> Em Desenvolvimento';
+          msg.textContent =
+            "Você está no caminho certo. Reforce as UCs com menor percentual.";
+        } else {
+          badge.className =
+            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-rose-100 text-rose-800";
+          badge.innerHTML =
+            '<i class="fa-solid fa-book-open"></i> Precisa de Reforço';
+          msg.textContent =
+            "Use o modo revisão para estudar as justificativas de cada questão.";
+        }
+
+        // Agregações
+        const byUC = aggregateBy("uc");
+        const byAssunto = aggregateBy("assunto");
+        const byCapacidade = aggregateBy("capacidadeTecnica");
+
+        // Gráfico Chart.js por UC
+        const ctx = $("uc-chart").getContext("2d");
+        if (ucChartInstance) ucChartInstance.destroy();
+        ucChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: byUC.map((u) => u.name),
+            datasets: [
+              {
+                label: "Aproveitamento (%)",
+                data: byUC.map((u) => u.percent),
+                backgroundColor: byUC.map((u) =>
+                  u.percent >= 70
+                    ? "#10b981"
+                    : u.percent >= 50
+                      ? "#f59e0b"
+                      : "#f43f5e",
+                ),
+                borderRadius: 8,
+                maxBarThickness: 56,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => v + "%" },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    ` ${ctx.parsed.y}% de acertos (${byUC[ctx.dataIndex].correct}/${byUC[ctx.dataIndex].total})`,
+                },
+              },
+            },
+          },
+        });
+
+        // Pontos Fortes e Pontos de Atenção (baseado em Assuntos)
+        const sortedStrengths = [...byAssunto]
+          .filter((i) => i.correct > 0)
+          .sort((a, b) => b.percent - a.percent)
+          .slice(0, 5);
+        const sortedWeaknesses = [...byAssunto]
+          .filter((i) => i.percent < 100)
+          .sort((a, b) => a.percent - b.percent)
+          .slice(0, 5);
+
+        $("report-strengths").innerHTML = sortedStrengths.length
+          ? sortedStrengths
+              .map(
+                (i) =>
+                  `<li class="flex justify-between gap-2"><span>• ${i.name}</span><strong class="shrink-0">${i.percent}%</strong></li>`,
+              )
+              .join("")
+          : '<li class="text-emerald-800/70">Nenhum acerto registrado ainda.</li>';
+
+        $("report-weaknesses").innerHTML = sortedWeaknesses.length
+          ? sortedWeaknesses
+              .map(
+                (i) =>
+                  `<li class="flex justify-between gap-2"><span>• ${i.name}</span><strong class="shrink-0">${i.percent}%</strong></li>`,
+              )
+              .join("")
+          : '<li class="text-rose-800/70">Parabéns! Você acertou 100% dos assuntos!</li>';
+
+        // Tabelas detalhadas
+        renderProgressRows("table-uc", byUC);
+        renderProgressRows(
+          "table-assunto",
+          [...byAssunto].sort((a, b) => a.percent - b.percent),
+        );
+        renderProgressRows(
+          "table-capacidade",
+          [...byCapacidade].sort((a, b) => a.percent - b.percent),
+        );
+      }
+
+      // =========================================================================
+      // EVENTOS DE INTERAÇÃO
+      // =========================================================================
+      $("btn-start-exam").addEventListener("click", () => {
+        state = {
+          studentName: $("student-name").value.trim(),
+          currentIndex: 0,
+          selectedTemp: null,
+          answers: {},
+          timeLeft: TOTAL_TIME_SECONDS,
+          startedAt: Date.now(),
+          finished: false,
+          reviewMode: false,
+          ucFilter: "ALL",
+        };
+        $("uc-filter").value = "ALL";
+        saveState();
+        showScreen("screen-exam");
+        renderExam();
+        startTimer();
+      });
+
+      $("btn-continue-exam").addEventListener("click", () => {
+        const saved = loadState();
+        if (!saved) return;
+        state = saved;
+        $("uc-filter").value = state.ucFilter || "ALL";
+        if (state.finished) {
+          renderReport(false);
+          showScreen("screen-report");
+        } else {
+          showScreen("screen-exam");
+          renderExam();
+          startTimer();
+        }
+      });
+
+      $("btn-confirm-answer").addEventListener("click", () => {
+        if (state.selectedTemp === null) return;
+        const q = QUESTIONS[state.currentIndex];
+        state.answers[q.id] = state.selectedTemp;
+        state.selectedTemp = null;
+        saveState();
+        renderExam();
+      });
+
+      $("btn-prev-question").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.selectedTemp = null;
+          saveState();
+          renderExam();
+        }
+      });
+
+      $("btn-next-question").addEventListener("click", () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex += 1;
+          state.selectedTemp = null;
+          saveState();
+          renderExam();
+        }
+      });
+
+      $("uc-filter").addEventListener("change", (e) => {
+        state.ucFilter = e.target.value;
+        updateProgressAndMap();
+      });
+
+      $("btn-open-finish-modal").addEventListener("click", () => {
+        const answered = Object.keys(state.answers).length;
+        const blank = QUESTIONS.length - answered;
+        const msg =
+          blank > 0
+            ? `Você respondeu <strong>${answered} de ${QUESTIONS.length}</strong> questões. Ainda restam <strong>${blank} questão(ões) sem resposta</strong>. Deseja encerrar e gerar o relatório mesmo assim?`
+            : `Você respondeu todas as <strong>${QUESTIONS.length} questões</strong>! Deseja finalizar o simulado e visualizar seu relatório de desempenho?`;
+
+        openModal({
+          title: "Finalizar Simulado?",
+          message: msg,
+          confirmText: "Sim, Finalizar",
+          confirmClass: "bg-rose-600 hover:bg-rose-700",
+          onConfirm: () => finishExam(false),
+        });
+      });
+
+      $("btn-review-exam").addEventListener("click", () => {
+        state.reviewMode = true;
+        state.currentIndex = 0;
+        showScreen("screen-exam");
+        renderExam();
+      });
+
+      $("btn-back-report").addEventListener("click", () => {
+        state.reviewMode = false;
+        showScreen("screen-report");
+      });
+
+      $("btn-print-report").addEventListener("click", () => {
+        window.print();
+      });
+
+      $("btn-restart-exam").addEventListener("click", () => {
+        openModal({
+          title: "Refazer Simulado?",
+          message:
+            "Todo o progresso atual será apagado e o cronômetro de 2 horas será reiniciado. Deseja continuar?",
+          confirmText: "Sim, Refazer",
+          confirmClass: "bg-indigo-600 hover:bg-indigo-700",
+          onConfirm: () => {
+            clearState();
+            stopTimer();
+            $("btn-continue-exam").classList.add("hidden");
+            showScreen("screen-start");
+          },
+        });
+      });
+
+      // Abas do relatório
+      document.querySelectorAll(".report-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".report-tab-btn").forEach((b) => {
+            b.classList.remove("border-indigo-600", "text-indigo-700");
+            b.classList.add("border-transparent", "text-slate-500");
+          });
+          btn.classList.add("border-indigo-600", "text-indigo-700");
+          btn.classList.remove("border-transparent", "text-slate-500");
+
+          document.querySelectorAll(".report-tab-panel").forEach((panel) => {
+            panel.classList.toggle("hidden", panel.id !== target);
+          });
+        });
+      });
+
+      // Inicialização ao carregar a página
+      window.addEventListener("DOMContentLoaded", () => {
+        const saved = loadState();
+        if (saved && saved.startedAt) {
+          $("btn-continue-exam").classList.remove("hidden");
+          if (saved.studentName) $("student-name").value = saved.studentName;
+        }
+      });
+    </script>
+  </body>
+</html>
